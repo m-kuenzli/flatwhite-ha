@@ -124,6 +124,8 @@ flatwhite-coffee-card, .media-card { min-height: 380px; }
 .bento > .media-card { order: 3; } .bento > flatwhite-coffee-card { order: 4; } .bento > flatwhite-tv-card { order: 5; }
 .bento > .lights-section { order: 6; }
 .bento > flatwhite-dishwasher-card { order: 7; } .bento > flatwhite-tesla-card { order: 8; } .bento > flatwhite-vacuum-card { order: 9; }
+/* Fork: the espresso card beside the coffee card, the washer beside the dishwasher. */
+.bento > flatwhite-espresso-card { order: 4; } .bento > flatwhite-washer-card { order: 7; }
 .bento > flatwhite-energy-card { order: 10; grid-column: 1 / -1; }
 .bento > .glances { order: 11; }
 /* The printer is a fourth appliance. With four, the appliance row is four across on a wide screen and
@@ -532,3 +534,9 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .room-scenes { align-items: center; padding: 0 0 14px; color: var(--muted); }
 .room-scenes ha-icon { --mdc-icon-size: 18px; flex: 0 0 auto; margin-right: 2px; }
 .room-scenes .scene-chip { padding: 9px 14px; font-size: 13px; }
+
+/* ---------- Fork: washer and espresso cards (washer.ts, espresso.ts) ---------- */
+/* Dishwasher and washer side by side, half the row each, when no car, vacuum or printer shares their row. */
+@container (min-width: 681px) {
+  .bento:not(.room-page):has(> flatwhite-washer-card):has(> flatwhite-dishwasher-card):not(:has(> :is(flatwhite-tesla-card, flatwhite-vacuum-card, flatwhite-printer-card))) > :is(flatwhite-dishwasher-card, flatwhite-washer-card) { grid-column: span 6; }
+}

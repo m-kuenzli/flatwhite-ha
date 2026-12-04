@@ -42,6 +42,9 @@ flatwhite-home.js  ← eine einzige JavaScript-Datei, die im Browser läuft
  ├── weather.ts     Wetter-Karte
  ├── discover.ts    "Zero-Config": findet Räume, Lampen, Szenen und Geräte selbst
  ├── light-groups.ts  (Fork) Raum- und Gruppen-Kacheln mit Szenen-Knöpfen
+ ├── washer.ts      (Fork) Waschmaschinen-Karte (ConnectLife)
+ ├── espresso.ts    (Fork) Kaffeemaschine an einer smarten Steckdose (Shelly)
+ ├── appliances.ts  (Fork) Helfer: Geräte-Entitäten unabhängig von der Sprache finden
  └── glass.css      der Glas-Look, den alle Karten teilen
 ```
 
@@ -190,6 +193,88 @@ light_groups:
 zeigen „2 of 3 on“, der Raum-Schalter schaltet die beiden brennenden Lampen aus, der Szenen-Knopf
 schickt `scene.turn_on`, der Regler schickt einen `light.turn_on` mit beiden Esstisch-Lampen.
 
+### 3.4 Geräte-Kacheln: Geschirrspüler, Waschmaschine, Kaffeemaschine (Dezember 2026)
+
+**Ausgangslage:** Drei Geräte, drei ganz verschiedene Arten, mit Home Assistant zu reden:
+
+| Gerät | Anbindung | Was HA weiß |
+| --- | --- | --- |
+| Siemens SX63H800BE | Home Connect | alles: Zustand, Fortschritt, Endzeit, Programme, Optionen, Fernstart |
+| Gorenje WM26 G400 | ConnectLife | fast alles: Restzeit, Programm, Temperatur, Schleudern, Optionen, Start/Pause/Stopp |
+| Rocket Mozzafiato R | Shelly Plus Plug S | nur „Strom an/aus“ und „wie viele Watt fließen gerade“ |
+
+**Überraschung 1: Den Geschirrspüler gab es schon, aber er wurde nicht gefunden.**
+Flatwhite hat eine fertige Home-Connect-Kachel. Sie sucht aber nach englischen Namen wie
+`sensor.geschirrspuler_operation_state`. Weil dein Home Assistant auf Deutsch eingerichtet ist,
+heißt die Entität `sensor.kuche_geschirrspuler_betriebszustand`. Die Kachel war also blind.
+
+Die Lösung ist der **Übersetzungsschlüssel** (*translation key*). Jede Entität hat neben ihrem
+Namen ein Etikett, das in **jeder** Sprache gleich ist: `operation_state`. Das ist wie die
+Artikelnummer im Möbelhaus: Das Regal heißt in Schweden „Billy“ und bei uns „Bücherregal“, aber die
+Nummer bleibt dieselbe. `appliances.ts` sucht deshalb so: „Gib mir vom selben Gerät die Entität mit
+der Nummer `operation_state`“. Damit funktionieren jetzt alle drei Kacheln in jeder Sprache.
+
+**Neu: Waschmaschinen-Kachel (`washer.ts`).** Sie sieht aus wie die Geschirrspüler-Kachel, sie
+benutzt sogar deren Stylesheet. Dazu kommen:
+- ein **Ring** mit Fortschritt. ConnectLife liefert keine Prozente, also rechnet die Kachel selbst:
+  (Gesamtdauer − Restzeit) ÷ Gesamtdauer;
+- „1h 23m left · done at 21:36“;
+- **Auswahlfelder** für Programm, Temperatur, Schleudern und Modus. Bei 35 Programmen wären Knöpfe zu
+  viele; ein Auswahlfeld ist wie ein Klappmenü im Restaurant statt 35 Tellern auf dem Tisch;
+- **Options-Knöpfe** (Vorwäsche, Extra-Spülen, Dampf, Knitterschutz, Wasser+, Spülstopp,
+  Kindersicherung). Ein Knopf erscheint nur, wenn das gewählte Programm die Option anbietet;
+  ConnectLife meldet die anderen als „nicht verfügbar“;
+- **Start / Pause / Fortsetzen** in einem Knopf. Er zeigt, was die Maschine gerade anbietet, denn
+  ConnectLife schaltet unpassende Knöpfe auf „nicht verfügbar“;
+- **Stopp mit Sicherheitsabfrage:** zweimal tippen innerhalb von 4 Sekunden;
+- unten der Verbrauch von heute: Strom, Wasser und während des Waschens die Wassertemperatur.
+
+**Neu: Kaffeemaschinen-Kachel (`espresso.ts`).** Eine Steckdose weiß nicht, ob der Kaffee warm
+ist. Die Kachel **leitet** es deshalb ab, wie man es auch selbst tun würde:
+- **Wie lange ist sie schon an?** Home Assistant merkt sich, wann der Schalter zuletzt umgelegt
+  wurde (`last_changed`).
+- **Aufheizzeit:** Eine Zweikreismaschine wie die Mozzafiato braucht etwa 25 Minuten. Daraus wird
+  „Ready in about 16 min“ und ein Ring, der sich füllt. Die Zeit lässt sich mit `warmup:` einstellen.
+- **Heizt sie gerade?** Fließen mehr als 300 Watt, läuft das Heizelement. Dann leuchtet die
+  Watt-Anzeige oben rechts. Ist die Maschine warm, leuchtet sie nur noch ab und zu kurz auf, wenn
+  nachgeheizt wird, um die Temperatur zu halten.
+- **Sicherheitsmeldungen** der Steckdose (Überhitzung, Überlast) erscheinen rot.
+
+**Oben in der „Happening now“-Leiste** erscheinen jetzt auch „1h 23m left · Washer“ und
+„Coffee ready in 16 min“. Bei der Kaffeemaschine ist dort direkt ein Aus-Knopf. Die Raumzeile zeigt
+„Washer running“ bzw. „Coffee on“.
+
+**Wo im Code:**
+- `src/appliances.ts` (neu): Entitäten per Übersetzungsschlüssel finden, Zeit hübsch schreiben
+  („1h 12m“), Setter, die nur schreiben, wenn sich etwas ändert.
+- `src/washer.ts` + `washer.css` (neu), `src/espresso.ts` + `espresso.css` (neu).
+- `src/dishwasher.ts`: nur eine Zeile Logik (`entities`-Tabelle vor dem Präfix prüfen), dazu die Option
+  „Half load“ und der Programmname „Mixed load“.
+- `src/discover.ts`: findet den deutschen Geschirrspüler, die ConnectLife-Waschmaschine und eine
+  Steckdose, die „Kaffee/Coffee/Espresso“ im Namen hat.
+- `src/home.ts`, `customise.ts`, `home.css`: Andock-Stellen. Die neuen Kacheln lassen sich im
+  Anpassen-Modus verschieben, ausblenden und einem Raum zuordnen wie alle anderen.
+- `tests/appliances.test.ts`: 12 Tests, mit deinen echten (deutschen) Entitätsnamen als Testdaten.
+
+**Was man daraus lernen kann:**
+- **Nach Bedeutung suchen, nicht nach Namen.** Namen ändern sich (Sprache, Umbenennen), Bedeutungen
+  nicht. Das gilt weit über Programmieren hinaus.
+- **Aus wenig Daten viel machen, aber ehrlich bleiben.** Die Steckdose kennt keine Temperatur. Die
+  Kachel sagt deshalb „Ready in **about** 16 min“ und nicht „93,5 °C“.
+- **Ein Test hat einen echten Fehler gefunden.** Die neuen Kacheln haben bei jedem Update (mehrmals
+  pro Sekunde) Werte neu geschrieben, auch unveränderte. Für das Auge ist das unsichtbar, aber der
+  Browser muss neu zeichnen, und bei Glas mit Unschärfe kostet das Akku und kann auf dem iPad
+  flackern. Jetzt gilt überall: nur schreiben, wenn sich etwas ändert (`flip`, `hide`, `disable`,
+  `setAttr`). Der Test zählt die Änderungen bei einem zweiten, identischen Update; es müssen 0 sein.
+
+**Fotos:** Flatwhite liefert keine Produktfotos mit (Urheberrecht der Hersteller). Lege eigene
+freigestellte Bilder (PNG/WebP mit transparentem Hintergrund) nach
+`config/www/flatwhite-home/photos/`: `dishwasher.webp`, `washer.webp`, `espresso.webp`. Ohne Foto
+zeigt die Kachel ein Symbol.
+
+**Wie getestet:** 12 neue automatische Tests (insgesamt 161) plus Testseite mit deinen echten
+Entitätsnamen, hell und dunkel, im Leerlauf und mitten im Programm.
+
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben
@@ -201,6 +286,16 @@ schickt `scene.turn_on`, der Regler schickt einen `light.turn_on` mit beiden Ess
   damit das offene Menü nicht zuklappt“ hilft in einem Jahr mehr als „baut die Liste“.
 - **Prüfen vor dem Hochladen:** `bun run check` (Typen), `bun run test` (Tests), `bun run build` (Paket).
   Achtung: `bun run test`, nicht `bun test` – siehe Fallstricke.
+- **So kommt eine Änderung in dein Home Assistant (seit Dezember 2026):**
+  1. **Branch** für die Aufgabe, z. B. `feat/appliance-tiles`: eine Kopie zum Herumprobieren, `main`
+     bleibt sauber.
+  2. **Commit** (Schnappschuss auf dem Mac) und **Push** (Branch auf GitHub sichern).
+  3. **Pull Request** auf GitHub: alle Änderungen rot/grün auf einer Seite. GitHub prüft automatisch
+     Typen, **Tests** und Build (`validate.yml`) und zeigt einen grünen Haken.
+  4. **Merge**: Wenn alles passt, wird der Branch in `main` übernommen.
+  5. **Release** (z. B. `v1.4.0-mk.2`): Erst jetzt baut GitHub die fertige `flatwhite-home.js`
+     (`release.yml`) und der Marketplace in Home Assistant bietet das Update an.
+  Merksatz: **Push sichert den Code, Release liefert ihn aus.**
 
 ---
 

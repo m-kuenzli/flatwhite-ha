@@ -9,7 +9,7 @@ import type {Hass} from './types';
 export interface Room {id:string;name:string;icon:string;}
 export interface Light {entity:string;name:string;room:string;icon?:string;door?:string;}
 export interface Media {entity:string;name:string;room:string;}
-type Card='tv'|'coffee'|'dishwasher'|'vacuum'|'tesla'|'printer'|'network'|'energy';
+type Card='tv'|'coffee'|'dishwasher'|'vacuum'|'tesla'|'printer'|'network'|'energy'|'washer'|'espresso';
 export interface Discovered {
   weather?:string;coffee?:{entity:string};rooms?:Room[];lights?:Light[];media?:Media[];tv?:string;
   tesla?:{prefix:string;name?:string};vacuum?:string;printer?:{prefix:string;name?:string};dishwasher?:string;
@@ -17,6 +17,8 @@ export interface Discovered {
   energy?:{statistic:string;cost?:string;power?:string};
   /** Fork addition: scenes in an area, for the room's scene buttons. */
   scenes?:{entity:string;name:string;room:string}[];
+  /** Fork addition: a ConnectLife washer (its status sensor) and an espresso machine on a smart plug. */
+  washer?:string;espresso?:{entity:string};
   placement?:Partial<Record<Card,string>>;
 }
 
@@ -91,8 +93,16 @@ function run(hass:Hass,exclude:Set<string>):Discovered{
   const printer=find('sensor','_print_status',['bambu_lab']);
   if(printer){const d=device(printer);out.printer={prefix:prefixOf(printer,'sensor','_print_status')!,name:d?.name_by_user||undefined};place('printer',printer);}
   const isDish=(id:string)=>{const d=device(id);return /dish|geschirr|vaisselle|stoviglie|vaatwas|lavavajillas/i.test([id,friendly(id),d?.name,d?.name_by_user,d?.model].join(' '));};
-  const dish=find('sensor','_operation_state',['home_connect'],isDish);
+  // Fork: or by translation key, when Home Assistant named the ids in another language (sensor.kuche_geschirrspuler_betriebszustand).
+  const dish=find('sensor','_operation_state',['home_connect'],isDish)||ids.find(id=>id.startsWith('sensor.')&&platform(id)==='home_connect'&&reg[id]?.translation_key==='operation_state'&&isDish(id));
   if(dish){out.dishwasher=dish;place('dishwasher',dish);}
+  // Washer (fork): a ConnectLife washing machine, found by its status sensor.
+  const isWasher=(id:string)=>{const d=device(id);const text=[id,friendly(id),d?.name,d?.name_by_user,d?.model,d?.hw_version].join(' ');return /wash|wasch|lave-linge|lavatrice|wasmachine|lavadora/i.test(text)&&!isDish(id);};
+  const washer=ids.find(id=>id.startsWith('sensor.')&&platform(id)==='connectlife'&&reg[id]?.translation_key==='status'&&isWasher(id));
+  if(washer){out.washer=washer;place('washer',washer);}
+  // Espresso machine on a smart plug (fork): a plug switch named for coffee that isn't a La Marzocco.
+  const espresso=ids.filter(id=>id.startsWith('switch.')&&visible(id)&&platform(id)!=='lamarzocco'&&id!==coffee&&/espresso|kaffee|coffee|caff[eè]/i.test([id,friendly(id),device(id)?.name,device(id)?.name_by_user].join(' '))).sort((a,b)=>a.length-b.length)[0];
+  if(espresso){out.espresso={entity:espresso};place('espresso',espresso);}
 
   // Network: shown when there is at least an internet check or a speed test.
   const ping=ids.find(id=>id.startsWith('binary_sensor.')&&platform(id)==='ping'&&/^binary_sensor\.\d/.test(id))||ids.find(id=>id.startsWith('binary_sensor.')&&platform(id)==='ping');
