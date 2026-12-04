@@ -514,3 +514,21 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .door-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
 .door-chip.open { color: #c46f00; }
 .door-chip.open::before { background: #ff9f0a; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 159, 10, .2); }
+
+/* ---------- Fork: light group tiles and scene buttons (light-groups.ts) ---------- */
+/* A group's name is a label, or for a room the way into its page. */
+.group-tile .device-name:disabled { cursor: default; text-decoration: none; opacity: 1; }
+.group-tile .brightness[hidden] { display: none; }
+/* Scenes: a row of small pills under the slider, scrolling sideways when there are many. */
+.scene-row { display: flex; gap: 6px; padding-top: 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+.scene-row::-webkit-scrollbar { display: none; }
+.scene-chip { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 7px 12px; background: var(--well); color: var(--fg); font: inherit; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background .2s, box-shadow .2s, transform .15s; }
+.scene-chip:active:not(:disabled) { transform: scale(.94); }
+.scene-chip:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) { .scene-chip:hover:not(:disabled) { background: var(--well-hover); } }
+/* A scene has no on/off to show afterwards: the tapped pill glows briefly instead. */
+.scene-chip.fired { background: var(--active); color: var(--active-fg); box-shadow: 0 0 0 4px rgba(255, 182, 72, .25); }
+/* On a room page the room's scenes sit between the heading and the lamps. */
+.room-scenes { align-items: center; padding: 0 0 14px; color: var(--muted); }
+.room-scenes ha-icon { --mdc-icon-size: 18px; flex: 0 0 auto; margin-right: 2px; }
+.room-scenes .scene-chip { padding: 9px 14px; font-size: 13px; }

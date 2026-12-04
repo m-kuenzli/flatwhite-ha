@@ -239,6 +239,19 @@ tv_screen: { left: 0.8, top: 1.7, width: 98.3, height: 90.2 }   # % of tv.webp
 photos: /local/flatwhite-home/photos
 ```
 
+## Light groups and scenes (this fork)
+
+```yaml
+lights_overview: rooms          # one tile per room on the overview (default: tiles, one per light)
+light_groups:                   # your own groups, shown on the overview either way
+  - name: Dining table
+    icon: mdi:table-chair
+    entities: [light.dining_1, light.dining_2]
+    scenes: [scene.dinner]      # optional; or { entity: scene.x, name: Bright }
+```
+
+A room or group tile switches all its lights, dims the dimmable ones together, and shows its scenes as buttons. Scenes that have an area are found on their own and also appear at the top of that room's page; `scenes:` in the YAML replaces what was found.
+
 ## Development
 
 ```bash

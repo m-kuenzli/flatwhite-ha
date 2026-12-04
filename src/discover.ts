@@ -15,6 +15,8 @@ export interface Discovered {
   tesla?:{prefix:string;name?:string};vacuum?:string;printer?:{prefix:string;name?:string};dishwasher?:string;
   network?:{ping?:string;speedtest?:string;dns?:string;devices?:{prefix:string;name?:string;icon?:string}[]};
   energy?:{statistic:string;cost?:string;power?:string};
+  /** Fork addition: scenes in an area, for the room's scene buttons. */
+  scenes?:{entity:string;name:string;room:string}[];
   placement?:Partial<Record<Card,string>>;
 }
 
@@ -67,6 +69,11 @@ function run(hass:Hass,exclude:Set<string>):Discovered{
   const lights:Light[]=[];
   for(const id of ids){if(!id.startsWith('light.')||!visible(id))continue;const e=hass.states[id];if(Array.isArray(e.attributes.entity_id)||e.attributes.is_hue_group)continue;const room=areaOf(id);if(!room)continue;const name=shortName(id,room);lights.push({entity:id,name,room,icon:reg[id]?.icon||e.attributes.icon||pick(LIGHT_ICONS,name,'mdi:lightbulb-outline')});}
   if(lights.length)out.lights=lights;
+
+  // Scenes in an area (fork addition): Hue's imported scenes and Home Assistant's own, shown as buttons on the room's light tile and page.
+  const scenes:{entity:string;name:string;room:string}[]=[];
+  for(const id of ids){if(!id.startsWith('scene.')||!visible(id))continue;const room=areaOf(id);if(!room)continue;scenes.push({entity:id,name:shortName(id,room),room});}
+  if(scenes.length)out.scenes=scenes;
 
   // Speakers and TVs in an area.
   const media:Media[]=[];
