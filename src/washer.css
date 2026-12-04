@@ -1,0 +1,14 @@
+/* Washer card (fork): the dishwasher card's look, plus dropdowns for program / temperature / spin / mode. */
+.washer { grid-template-rows: auto minmax(96px, 1fr) auto auto auto auto auto; }
+.settings { display: flex; flex-wrap: wrap; gap: 8px; }
+.setting { flex: 1 1 110px; display: grid; gap: 4px; min-width: 0; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.setting.wide { flex-basis: 100%; }
+.setting select {
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--fg); background: var(--well);
+  border: 0; border-radius: 12px; padding: 9px 10px; min-width: 0; width: 100%;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+}
+.setting select:disabled { opacity: .55; cursor: default; }
+.setting select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.washer .options { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.stats { margin: 0; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }

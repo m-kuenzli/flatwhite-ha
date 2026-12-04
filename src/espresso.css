@@ -1,0 +1,8 @@
+/* Espresso card (fork): the dishwasher card's look for a machine on a smart plug. */
+.espresso { grid-template-rows: auto minmax(120px, 1fr) auto auto auto; }
+.espresso .ring { --water: var(--active); }
+.espresso .actions { grid-template-columns: 1fr; }
+.espresso .primary.on { background: var(--active); color: var(--active-fg); }
+.espresso .chip.heat { color: var(--active-fg); background: var(--active); }
+.stats { margin: 0; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.warnings { margin: 0; font-size: 13px; font-weight: 600; color: var(--warn); }

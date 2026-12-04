@@ -124,6 +124,8 @@ and the cards pick them up. Transparent PNG or WebP cut-outs look best. Any file
 | `car.webp` | Tesla card |
 | `vacuum.webp` | Robot vacuum card (small, top right) |
 | `dishwasher.webp` | Dishwasher card |
+| `washer.webp` | Washer card (this fork) |
+| `espresso.webp` | Espresso card (this fork; set `photo:` for another file name) |
 | `printer.webp` | 3D printer card (shown when it isn't printing) |
 | `tv.webp` | TV card; also set `tv_screen` so the daily picture lands on its screen |
 | `homepod-mini.webp`, `sonos-one.webp`, `speaker.webp` | Speaker picker |
@@ -251,6 +253,23 @@ light_groups:                   # your own groups, shown on the overview either 
 ```
 
 A room or group tile switches all its lights, dims the dimmable ones together, and shows its scenes as buttons. Scenes that have an area are found on their own and also appear at the top of that room's page; `scenes:` in the YAML replaces what was found.
+
+## Washer and espresso machine (this fork)
+
+Both are found on their own; set them in YAML only to change something.
+
+```yaml
+washer: sensor.washing_machine_status   # any entity of a ConnectLife washer
+espresso:
+  entity: switch.coffee_machine_plug    # the smart plug's switch
+  name: Rocket Mozzafiato R
+  warmup: 25                            # minutes until it's warm (default 25)
+  heating_watts: 300                    # above this the heater counts as on (default 300)
+```
+
+The washer card shows time left, program, temperature, spin and mode, the options the program offers, and Start / Pause / Resume / Stop (Stop asks for a second tap). The espresso card switches the plug and works out the rest from it: how long it has been on, when it should be warm, and whether it is heating right now.
+
+Appliances are found by their translation keys, not their entity ids, so a Home Connect dishwasher in a non-English Home Assistant (`sensor.kuche_geschirrspuler_betriebszustand`) is found too.
 
 ## Development
 

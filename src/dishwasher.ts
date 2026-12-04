@@ -12,17 +12,20 @@ export interface DishwasherConfig {
   /** Entity prefix: "dishwasher" for sensor.dishwasher_operation_state etc. */
   prefix: string;
   name?: string;
+  /** Fork: `domain.suffix` → entity id, for ids that aren't in English (see appliances.ts). Checked before the prefix. */
+  entities?: Record<string, string>;
 }
 
 const PROGRAMS: Record<string, string> = {
   intensiv_70: 'Intensive 70°', auto_2: 'Auto', eco_50: 'Eco 50°', pre_rinse: 'Pre-rinse',
-  quick_65: 'Quick 65°', quick_45: 'Quick 45°', machine_care: 'Machine care', glas_40: 'Glass 40°', night_wash: 'Silence',
+  quick_65: 'Quick 65°', quick_45: 'Quick 45°', machine_care: 'Machine care', glas_40: 'Glass 40°', night_wash: 'Silence', mixed_load: 'Mixed load',
 };
 const OPTIONS: [string, string, string][] = [
   ['extra_dry', 'Extra dry', 'mdi:weather-sunny'],
   ['vario_speed', 'Speed+', 'mdi:fast-forward'],
   ['intensive_zone', 'Intensive zone', 'mdi:arrow-collapse-down'],
   ['hygiene', 'Hygiene+', 'mdi:shield-check-outline'],
+  ['half_load', 'Half load', 'mdi:circle-half-full'],
 ];
 const STATE: Record<string, string> = {
   inactive: 'Off', ready: 'Ready', delayedstart: 'Delayed start', run: 'Washing', pause: 'Paused',
@@ -61,7 +64,7 @@ export class FlatwhiteDishwasherCard extends HTMLElement {
   getCardSize() { return 5; }
   getGridOptions() { return { columns: 12, rows: 4, min_columns: 6, min_rows: 3 }; }
 
-  private eid(domain: string, suffix: string) { return `${domain}.${this.config.prefix}_${suffix}`; }
+  private eid(domain: string, suffix: string) { return this.config.entities?.[`${domain}.${suffix}`] ?? `${domain}.${this.config.prefix}_${suffix}`; }
   private e(domain: string, suffix: string): Entity | undefined { return this.data?.states[this.eid(domain, suffix)]; }
 
   private applyAppearance() {
