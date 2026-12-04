@@ -171,6 +171,11 @@ h2 { font-size: 20px; letter-spacing: -.022em; font-weight: 650; margin: 0; }
   box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim-low), 0 12px 26px -12px var(--drop);
 }
 .play-button ha-icon { --mdc-icon-size: 30px; }
+/* Output picker (fork addition): where Spotify plays, styled like the TV card's source menu. */
+.media-output { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; color: var(--muted); }
+.media-output[hidden] { display: none; }
+.output-select { flex: 1; min-width: 0; border: 0; border-radius: 14px; padding: 10px 12px; background: var(--well); color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; }
+.output-select:disabled { opacity: .6; }
 .volume { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .volume input { flex: 1; min-width: 0; --h: 10px; }
 .volume-value { font-size: 12px; font-weight: 600; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
