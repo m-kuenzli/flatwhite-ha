@@ -301,6 +301,21 @@ Nebel, Wind, Blitz. Ausschalten: `weather_effects: false`.
   fragt deshalb die Sonne (`sun.sun` in Home Assistant).
 - **Rücksicht:** Wer am Gerät „Bewegung reduzieren“ einstellt, bekommt ein Standbild.
 
+### 3.6 Was läuft im Fernseher? (7. Dezember 2026)
+
+Ist der Fernseher an, zeigt sein Bildschirm in der Kachel die laufende Quelle: das rote Netflix-N, YouTube,
+Prime Video, HDMI … (`tv-source.ts`, `tv-source.css`).
+
+**Der Haken:** Die Samsung-Integration ist wie eine **Fernbedienung**. Sie kann Befehle senden und merkt, ob
+der Fernseher an ist, aber sie schaut nicht auf den Bildschirm. **SmartThings** (Samsungs Cloud) kann das. Beide
+zusammen: Die Samsung-Integration steuert, SmartThings erzählt, was läuft. Einrichten: *Einstellungen →
+Geräte & Dienste → Integration hinzufügen → SmartThings*. Flatwhite findet sie dann selbst.
+
+**Was man daraus lernen kann:**
+- **Erst fragen, ob die Daten existieren, dann bauen.** Das schönste Logo nützt nichts, wenn niemand sagt, welches.
+- **Lieber nichts als etwas Falsches.** „Merk dir die zuletzt angetippte App“ wäre einfach gewesen, aber mit der
+  echten Fernbedienung umgeschaltet, würde die Kachel lügen. Unbekannt heißt deshalb: kein Logo.
+
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

@@ -263,6 +263,14 @@ tile_size: normal        # back to full-height tiles (default: compact)
 weather_effects: false   # no moving sky (default: on)
 ```
 
+## What's on the TV (this fork)
+
+While the TV is on, its screen shows the running app or input. TVs that report it themselves just work. Home Assistant's Samsung TV integration doesn't, so add the SmartThings integration too; with one TV in it, it's found on its own. Or name any sensor whose state is the app:
+
+```yaml
+tv_source: sensor.living_room_tv_app
+```
+
 ## Washer and espresso machine (this fork)
 
 Both are found on their own; set them in YAML only to change something.

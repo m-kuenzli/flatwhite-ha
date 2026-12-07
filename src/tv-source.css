@@ -1,0 +1,8 @@
+/* Fork: the running app or input on the TV's screen (tv-source.ts). */
+.now { position: absolute; inset: 0; display: grid; place-items: center; padding: 4%; container-type: size; }
+.now[hidden] { display: none; }
+.now ha-icon { --mdc-icon-size: 64cqh; width: 64cqh; height: 64cqh; line-height: 0; }
+.now span {
+  max-width: 100%; font-size: min(26cqh, 15cqw); font-weight: 750; letter-spacing: -.02em; line-height: 1.1; text-align: center;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
