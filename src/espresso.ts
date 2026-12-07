@@ -2,6 +2,8 @@ import { el, icon, connected, emitError, setChildren, setText, setAttr, setStyle
 import css from './dishwasher.css' with { type: 'text' };
 import espressoCss from './espresso.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
+import compactCss from './compact.css' with { type: 'text' };
+import { illustration } from './illustrations';
 import { photo as photoUrl, bindPhoto } from './photos';
 import { deviceClasses, deviceEntities, duration, num, flip, hide, disable } from './appliances';
 
@@ -79,7 +81,7 @@ export class FlatwhiteEspressoCard extends HTMLElement {
   private build() {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
-    style.textContent = css + espressoCss + glass;
+    style.textContent = css + espressoCss + glass + compactCss;
     const card = el('article', 'dishwasher espresso light');
     this.nodes.card = card;
 
@@ -101,8 +103,7 @@ export class FlatwhiteEspressoCard extends HTMLElement {
 
     const stage = el('div', 'stage');
     const product = el('img', 'product');
-    const glyph = el('span', 'product-fallback');
-    glyph.append(icon('mdi:coffee-maker-outline'));
+    const glyph = illustration('espresso'); // fork: a drawing until there is a photo
     bindPhoto(product, photoUrl(this.config.photo || 'espresso.webp'), glyph);
     product.alt = '';
     stage.append(product, glyph);

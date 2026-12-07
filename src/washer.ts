@@ -2,6 +2,9 @@ import { el, icon, connected, emitError, setChildren, setText, setAttr, setStyle
 import css from './dishwasher.css' with { type: 'text' };
 import washerCss from './washer.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
+import compactCss from './compact.css' with { type: 'text' };
+import { moreButton } from './compact';
+import { illustration } from './illustrations';
 import { photo as photoUrl, bindPhoto } from './photos';
 import { deviceEntities, duration, num, usable, flip, hide, disable } from './appliances';
 
@@ -112,7 +115,7 @@ export class FlatwhiteWasherCard extends HTMLElement {
   private build() {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
-    style.textContent = css + washerCss + glass;
+    style.textContent = css + washerCss + glass + compactCss;
     const card = el('article', 'dishwasher washer light');
     this.nodes.card = card;
 
@@ -134,8 +137,7 @@ export class FlatwhiteWasherCard extends HTMLElement {
 
     const stage = el('div', 'stage');
     const product = el('img', 'product');
-    const glyph = el('span', 'product-fallback');
-    glyph.append(icon('mdi:washing-machine'));
+    const glyph = illustration('washer'); // fork: a drawing until there is a photo
     bindPhoto(product, photoUrl('washer.webp'), glyph);
     product.alt = '';
     stage.append(product, glyph);
@@ -180,7 +182,7 @@ export class FlatwhiteWasherCard extends HTMLElement {
     this.nodes.error.setAttribute('role', 'alert');
     this.nodes.error.hidden = true;
 
-    card.append(head, stage, settings, options, actions, this.nodes.stats, this.nodes.error);
+    card.append(head, stage, settings, options, actions, this.nodes.stats, this.nodes.error, moreButton(card));
     this.root.replaceChildren(style, card);
     this.applyAppearance();
   }

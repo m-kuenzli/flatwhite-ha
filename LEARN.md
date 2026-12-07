@@ -44,6 +44,9 @@ flatwhite-home.js  ← eine einzige JavaScript-Datei, die im Browser läuft
  ├── light-groups.ts  (Fork) Raum- und Gruppen-Kacheln mit Szenen-Knöpfen
  ├── washer.ts      (Fork) Waschmaschinen-Karte (ConnectLife)
  ├── espresso.ts    (Fork) Kaffeemaschine an einer smarten Steckdose (Shelly)
+ ├── illustrations.ts (Fork) gezeichnete Gerätebilder
+ ├── compact.ts     (Fork) halbhohe Kacheln auf der Übersicht
+ ├── weather-sky.ts (Fork) bewegter Wetterhimmel
  ├── appliances.ts  (Fork) Helfer: Geräte-Entitäten unabhängig von der Sprache finden
  └── glass.css      der Glas-Look, den alle Karten teilen
 ```
@@ -274,6 +277,44 @@ zeigt die Kachel ein Symbol.
 
 **Wie getestet:** 12 neue automatische Tests (insgesamt 161) plus Testseite mit deinen echten
 Entitätsnamen, hell und dunkel, im Leerlauf und mitten im Programm.
+
+### 3.5 Bilder, halbhohe Kacheln, bewegter Wetterhimmel (7. Dezember 2026)
+
+**Bilder statt Symbole** (`illustrations.ts`). Herstellerfotos sind urheberrechtlich geschützt, und dein
+Fork ist öffentlich. Deshalb sind die drei Geräte **selbst gezeichnet**, als **SVG**. Ein Foto ist ein
+Mosaik aus Pixeln; ein SVG ist eine **Bauanleitung** („Kreis hier, Linie dort“). Es bleibt in jeder
+Größe scharf und kann sich bewegen: Die Trommel dreht sich beim Waschen, über der Rocket steigt Dampf
+auf. Liegt ein eigenes Foto im Foto-Ordner, gewinnt das Foto.
+
+**Halbhohe Kacheln** (`compact.ts`, `compact.css`). Wie ein Klappmesser: zu sehen ist, was man täglich
+braucht, der Pfeil oben rechts klappt den Rest aus. Auf den Raumseiten bleiben die Kacheln groß.
+Zurück zur alten Größe: `tile_size: normal`.
+
+**Wetterhimmel** (`weather-sky.ts`, `weather-sky.css`). Sonne, Mond, Sterne, Wolken, Regen, Schnee,
+Nebel, Wind, Blitz. Ausschalten: `weather_effects: false`.
+
+**Was man daraus lernen kann:**
+- **Der Tapeten-Trick.** 100 einzelne Regentropfen zu bewegen, würde ein Tablet ins Schwitzen bringen.
+  Stattdessen gibt es ein kleines Muster mit 8 Tropfen, das sich wie eine Tapete wiederholt. Bewegt wird
+  nur die ganze Tapete, genau um eine Musterhöhe, dann springt sie unsichtbar zurück.
+- **Nacht ist keine Uhrzeit.** Im Dezember ist es um 17 Uhr dunkel, im Juni um 21 Uhr hell. Der Himmel
+  fragt deshalb die Sonne (`sun.sun` in Home Assistant).
+- **Rücksicht:** Wer am Gerät „Bewegung reduzieren“ einstellt, bekommt ein Standbild.
+
+### 3.6 Was läuft im Fernseher? (7. Dezember 2026)
+
+Ist der Fernseher an, zeigt sein Bildschirm in der Kachel die laufende Quelle: das rote Netflix-N, YouTube,
+Prime Video, HDMI … (`tv-source.ts`, `tv-source.css`).
+
+**Der Haken:** Die Samsung-Integration ist wie eine **Fernbedienung**. Sie kann Befehle senden und merkt, ob
+der Fernseher an ist, aber sie schaut nicht auf den Bildschirm. **SmartThings** (Samsungs Cloud) kann das. Beide
+zusammen: Die Samsung-Integration steuert, SmartThings erzählt, was läuft. Einrichten: *Einstellungen →
+Geräte & Dienste → Integration hinzufügen → SmartThings*. Flatwhite findet sie dann selbst.
+
+**Was man daraus lernen kann:**
+- **Erst fragen, ob die Daten existieren, dann bauen.** Das schönste Logo nützt nichts, wenn niemand sagt, welches.
+- **Lieber nichts als etwas Falsches.** „Merk dir die zuletzt angetippte App“ wäre einfach gewesen, aber mit der
+  echten Fernbedienung umgeschaltet, würde die Kachel lügen. Unbekannt heißt deshalb: kein Logo.
 
 ---
 

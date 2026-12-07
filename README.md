@@ -254,6 +254,23 @@ light_groups:                   # your own groups, shown on the overview either 
 
 A room or group tile switches all its lights, dims the dimmable ones together, and shows its scenes as buttons. Scenes that have an area are found on their own and also appear at the top of that room's page; `scenes:` in the YAML replaces what was found.
 
+## Compact tiles and living weather (this fork)
+
+On the overview the TV, Listening, dishwasher, washer and espresso tiles are half height; the arrow unfolds the rest. The weather card's background follows the weather. Appliances without a photo show a drawing.
+
+```yaml
+tile_size: normal        # back to full-height tiles (default: compact)
+weather_effects: false   # no moving sky (default: on)
+```
+
+## What's on the TV (this fork)
+
+While the TV is on, its screen shows the running app or input. TVs that report it themselves just work. Home Assistant's Samsung TV integration doesn't, so add the SmartThings integration too; with one TV in it, it's found on its own. Or name any sensor whose state is the app:
+
+```yaml
+tv_source: sensor.living_room_tv_app
+```
+
 ## Washer and espresso machine (this fork)
 
 Both are found on their own; set them in YAML only to change something.

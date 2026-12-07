@@ -1,6 +1,9 @@
 import { el, icon, connected, emitError, setChildren, setText, type Hass, type Entity } from './types';
 import css from './dishwasher.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
+import compactCss from './compact.css' with { type: 'text' };
+import { moreButton } from './compact';
+import { illustration } from './illustrations';
 import { photo as photoUrl, bindPhoto } from './photos';
 
 /**
@@ -78,7 +81,7 @@ export class FlatwhiteDishwasherCard extends HTMLElement {
   private build() {
     if (this.nodes.card || !this.config.prefix) return;
     const style = el('style');
-    style.textContent = css + glass;
+    style.textContent = css + glass + compactCss;
     const card = el('article', 'dishwasher light');
     this.nodes.card = card;
 
@@ -97,8 +100,7 @@ export class FlatwhiteDishwasherCard extends HTMLElement {
     titles.append(this.nodes.name, this.nodes.status, this.nodes.detail);
     this.nodes.door = el('span', 'chip');
     const product = el('img', 'product');
-    const glyph = el('span', 'product-fallback');
-    glyph.append(icon('mdi:dishwasher'));
+    const glyph = illustration('dishwasher'); // fork: a drawing until there is a photo
     bindPhoto(product, photoUrl('dishwasher.webp'), glyph);
     product.alt = '';
     head.append(ring, titles, this.nodes.door);
@@ -136,7 +138,7 @@ export class FlatwhiteDishwasherCard extends HTMLElement {
     this.nodes.error.setAttribute('role', 'alert');
     this.nodes.error.hidden = true;
 
-    card.append(head, stage, this.nodes.programs, options, actions, this.nodes.error);
+    card.append(head, stage, this.nodes.programs, options, actions, this.nodes.error, moreButton(card));
     this.root.replaceChildren(style, card);
     this.applyAppearance();
   }

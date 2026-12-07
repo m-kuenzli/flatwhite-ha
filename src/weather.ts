@@ -1,13 +1,15 @@
 import { el, icon, moreInfo, setAttr, setChildren, setStyleProp, setText, type Hass, type Entity } from './types';
 import css from './weather.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
+import skyCss from './weather-sky.css' with { type: 'text' };
+import { drawSky, skyFor } from './weather-sky';
 
 /**
  * Weather: now, the next hours, and the week as temperature-range bars on one shared scale
  * (so a warm day visibly sits to the right of a cold one). Forecasts come from
  * weather.get_forecasts and refresh every 30 minutes or when the entity updates.
  */
-export interface WeatherConfig { type?: string; entity: string; name?: string; }
+export interface WeatherConfig { type?: string; entity: string; name?: string; /** Fork: the living sky behind the card; `false` turns it off. */ effects?: boolean; }
 
 interface Forecast { datetime: string; condition?: string; temperature?: number; templow?: number; precipitation?: number; wind_speed?: number; }
 
@@ -92,7 +94,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
   private build() {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
-    style.textContent = css + glass;
+    style.textContent = css + glass + skyCss;
     const card = el('article', 'weather light');
     this.nodes.card = card;
 
@@ -117,7 +119,9 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     this.nodes.days = el('div', 'days');
     this.nodes.days.setAttribute('aria-label', 'Next days');
 
-    card.append(left, this.nodes.days);
+    this.nodes.sky = el('div', 'sky'); // fork: see weather-sky.ts
+    this.nodes.sky.setAttribute('aria-hidden', 'true');
+    card.append(this.nodes.sky, left, this.nodes.days);
     this.root.replaceChildren(style, card);
     this.applyAppearance();
   }
@@ -159,6 +163,9 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     const now = new Date();
     const cond = e.state;
     const lk = this.look(cond, now);
+    // Fork: the sky behind. Night comes from Home Assistant's sun, as clock hours are wrong half the year.
+    const sun = this.data?.states['sun.sun']?.state;
+    if (this.config.effects !== false) drawSky(n.sky, skyFor(cond, sun ? sun === 'below_horizon' : isNight(now)));
     setChildren(n.glyph, lk.glyph, () => [icon(lk.glyph)]);
     setStyleProp(n.glyph, '--tint', lk.tint);
     setText(n.temp, Number.isFinite(Number(a.temperature)) ? `${Math.round(Number(a.temperature))}°` : '–');

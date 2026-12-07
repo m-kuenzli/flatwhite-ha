@@ -1,6 +1,10 @@
 import { el, icon, connected, emitError, fillRanges, setChildren, setText, syncRange, throttle, type Hass, type Entity } from './types';
 import css from './tv.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
+import compactCss from './compact.css' with { type: 'text' };
+import { moreButton } from './compact';
+import sourceCss from './tv-source.css' with { type: 'text' };
+import { drawSource, tvSource } from './tv-source';
 import { photo as photoUrl, hasPhoto, knownRatio, reserveBox } from './photos';
 
 /** Where the screen sits inside tv.webp, in % of the photo. Set `screen` to match your own photo. */
@@ -16,6 +20,8 @@ export interface TvConfig {
   name?: string;
   /** Site that publishes latest.webp and history.json. */
   daily?: string;
+  /** Fork: a sensor whose state names the running app or input. */
+  source_entity?: string;
   /** Screen area inside your tv.webp photo, in % of the photo. */
   screen?: { left: number; top: number; width: number; height: number };
 }
@@ -67,7 +73,7 @@ export class FlatwhiteTvCard extends HTMLElement {
   private build() {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
-    style.textContent = css + glass;
+    style.textContent = css + glass + compactCss + sourceCss;
     const card = el('article', 'tv light');
     this.nodes.card = card;
 
@@ -112,7 +118,11 @@ export class FlatwhiteTvCard extends HTMLElement {
     art.addEventListener('error', () => { art.hidden = true; });
     art.addEventListener('load', () => { art.hidden = false; });
     this.nodes.art = art;
-    screen.append(art);
+    // Fork: the running app or input, over the picture.
+    this.nodes.now = el('div', 'now');
+    this.nodes.now.setAttribute('role', 'img');
+    this.nodes.now.hidden = true;
+    screen.append(art, this.nodes.now);
     frame.append(photo, screen);
     set.append(frame);
     this.nodes.caption = el('a', 'caption');
@@ -154,7 +164,7 @@ export class FlatwhiteTvCard extends HTMLElement {
     this.nodes.error.setAttribute('role', 'alert');
     this.nodes.error.hidden = true;
 
-    card.append(head, set, controls, this.nodes.apps, source, this.nodes.error);
+    card.append(head, set, controls, this.nodes.apps, source, this.nodes.error, moreButton(card));
     this.root.replaceChildren(style, card);
     this.applyAppearance();
     void this.loadDaily();
@@ -213,7 +223,9 @@ export class FlatwhiteTvCard extends HTMLElement {
     const a = tv?.attributes ?? {};
 
     setText(n.name, this.config.name || 'TV');
-    const what = a.media_title || a.app_name || a.source;
+    const source = tvSource(this.data, this.config.entity, this.config.source_entity);
+    drawSource(n.now, source);
+    const what = a.media_title || source?.name || a.app_name || a.source;
     setText(n.status, on ? ['On', what].filter(Boolean).join(' · ') : state === 'unavailable' ? 'Unavailable' : 'Off');
     n.card.classList.toggle('on', on);
     n.power.classList.toggle('active', on);

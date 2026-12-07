@@ -81,7 +81,11 @@ function run(hass:Hass,exclude:Set<string>):Discovered{
   const media:Media[]=[];
   for(const id of ids){if(!id.startsWith('media_player.')||!visible(id))continue;const room=areaOf(id);if(!room)continue;media.push({entity:id,name:shortName(id,room),room});}
   if(media.length)out.media=media;
-  out.tv=media.find(m=>hass.states[m.entity]?.attributes.device_class==='tv')?.entity;
+  // Fork: a Samsung TV may also be in SmartThings (tv-source.ts reads the running app there). The local one is the one to control.
+  const tvs=media.filter(m=>hass.states[m.entity]?.attributes.device_class==='tv');
+  const local=tvs.find(m=>platform(m.entity)==='samsungtv');
+  if(local)out.media=media.filter(m=>!(tvs.includes(m)&&platform(m.entity)==='smartthings'));
+  out.tv=(local||tvs[0])?.entity;
 
   // Appliances, each found by the entities its integration creates.
   const coffee=ids.filter(id=>id.startsWith('switch.')&&platform(id)==='lamarzocco'&&visible(id)).sort((a,b)=>a.length-b.length)[0]||ids.find(id=>id.startsWith('switch.')&&/lmlm|coffee_machine|linea|micra/.test(id));
