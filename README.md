@@ -254,6 +254,15 @@ light_groups:                   # your own groups, shown on the overview either 
 
 A room or group tile switches all its lights, dims the dimmable ones together, and shows its scenes as buttons. Scenes that have an area are found on their own and also appear at the top of that room's page; `scenes:` in the YAML replaces what was found.
 
+## Compact tiles and living weather (this fork)
+
+On the overview the TV, Listening, dishwasher, washer and espresso tiles are half height; the arrow unfolds the rest. The weather card's background follows the weather. Appliances without a photo show a drawing.
+
+```yaml
+tile_size: normal        # back to full-height tiles (default: compact)
+weather_effects: false   # no moving sky (default: on)
+```
+
 ## Washer and espresso machine (this fork)
 
 Both are found on their own; set them in YAML only to change something.

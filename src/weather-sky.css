@@ -1,0 +1,72 @@
+/* Fork: the weather card's living background (weather-sky.ts). Only transform and opacity move. */
+.weather > .sky { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.sky[data-tone="day"] { background: linear-gradient(170deg, rgba(88, 172, 245, .62), rgba(190, 226, 252, .4) 55%, rgba(255, 226, 168, .42)); }
+.sky[data-tone="grey"] { background: linear-gradient(175deg, rgba(126, 146, 168, .6), rgba(196, 207, 218, .4)); }
+.sky[data-tone="night"] { background: linear-gradient(170deg, rgba(150, 170, 226, .55), rgba(206, 208, 238, .4)); }
+.sky[data-tone="greynight"] { background: linear-gradient(175deg, rgba(128, 138, 162, .58), rgba(188, 194, 208, .4)); }
+.dark > .sky[data-tone="day"] { background: linear-gradient(170deg, rgba(24, 84, 148, .8), rgba(40, 92, 140, .5) 60%, rgba(150, 96, 40, .36)); }
+.dark > .sky[data-tone="grey"] { background: linear-gradient(175deg, rgba(52, 68, 86, .82), rgba(50, 58, 68, .5)); }
+.dark > .sky[data-tone="night"] { background: linear-gradient(170deg, rgba(14, 22, 58, .88), rgba(32, 36, 80, .6)); }
+.dark > .sky[data-tone="greynight"] { background: linear-gradient(175deg, rgba(22, 30, 44, .88), rgba(34, 40, 52, .6)); }
+.fx, .fx > i { position: absolute; inset: 0; display: block; }
+
+/* Sun: a glow and slowly turning rays. */
+.fx-sun > i { inset: auto; left: 40%; top: -190px; width: 380px; height: 380px; border-radius: 50%; }
+.fx-sun > i:first-child { background: radial-gradient(circle, rgba(255, 244, 200, .95) 0 13%, rgba(255, 205, 92, .6) 24%, rgba(255, 190, 80, .2) 46%, transparent 68%); }
+.fx-sun > i:last-child { background: repeating-conic-gradient(rgba(255, 228, 150, .4) 0deg 7deg, transparent 12deg 25deg, rgba(255, 228, 150, .4) 30deg); -webkit-mask: radial-gradient(circle, transparent 18%, #000 26%, transparent 68%); mask: radial-gradient(circle, transparent 18%, #000 26%, transparent 68%); }
+/* Moon and stars. */
+.fx-moon > i:first-child { inset: auto; left: 47%; top: 22px; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fffdf2, #dfe2ee 70%); box-shadow: 0 0 40px 12px rgba(225, 230, 255, .4); }
+.fx-stars > i { background-image: radial-gradient(1.6px 1.6px at 22px 30px, #fff, transparent), radial-gradient(1.2px 1.2px at 104px 84px, #fff, transparent), radial-gradient(2px 2px at 168px 22px, #fff, transparent), radial-gradient(1.2px 1.2px at 64px 132px, #fff, transparent), radial-gradient(1.6px 1.6px at 190px 150px, #fff, transparent); background-size: 220px 170px; -webkit-mask: linear-gradient(#000 30%, transparent 92%); mask: linear-gradient(#000 30%, transparent 92%); }
+.fx-stars > i:last-child { background-size: 310px 230px; background-position: 90px 40px; }
+/* Clouds: soft blobs that drift. */
+.fx-clouds > i, .fx-overcast > i { inset: -10% -30%; background:
+  radial-gradient(130px 46px at 22% 26%, var(--cloud), transparent 72%), radial-gradient(90px 60px at 27% 20%, var(--cloud), transparent 72%),
+  radial-gradient(170px 50px at 56% 22%, var(--cloud), transparent 72%), radial-gradient(100px 66px at 60% 15%, var(--cloud), transparent 72%), radial-gradient(150px 48px at 82% 34%, var(--cloud), transparent 72%); }
+.fx-clouds > i:last-child, .fx-overcast > i:last-child { top: 12%; opacity: .6; }
+.sky { --cloud: rgba(255, 255, 255, .8); }
+.sky[data-tone^="grey"] { --cloud: rgba(240, 244, 248, .62); }
+.dark > .sky { --cloud: rgba(214, 226, 242, .26); }
+.dark > .sky[data-tone^="grey"] { --cloud: rgba(170, 184, 204, .24); }
+/* Rain and snow: one repeating tile, moved by exactly its own height. */
+.fx-rain > i, .fx-heavy > i { inset: -220px -60px 0; transform: skewX(-9deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200'%3E%3Cg stroke='%233f7fc4' stroke-width='1.6' stroke-linecap='round' stroke-opacity='.42'%3E%3Cpath d='M14 12v18M62 70v22M108 24v16M150 110v22M34 142v20M92 166v18M132 58v14M172 180v12'/%3E%3C/g%3E%3C/svg%3E"); }
+.dark .fx-rain > i, .dark .fx-heavy > i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200'%3E%3Cg stroke='%23b4d8ff' stroke-width='1.5' stroke-linecap='round' stroke-opacity='.42'%3E%3Cpath d='M14 12v18M62 70v22M108 24v16M150 110v22M34 142v20M92 166v18M132 58v14M172 180v12'/%3E%3C/g%3E%3C/svg%3E"); }
+.fx-rain > i:last-child { background-position-x: 70px; opacity: .55; }
+.fx-heavy > i:first-child { background-position-x: 33px; }
+.fx-heavy > i:last-child { background-position-x: 121px; opacity: .7; }
+.fx-snow > i { inset: -240px -40px 0; background: radial-gradient(3px 3px at 20px 30px, #fff, transparent), radial-gradient(2.4px 2.4px at 88px 92px, #fff, transparent), radial-gradient(3.4px 3.4px at 146px 40px, #fff, transparent), radial-gradient(2px 2px at 52px 164px, #fff, transparent), radial-gradient(3px 3px at 170px 182px, #fff, transparent); background-size: 200px 200px; }
+.fx-snow > i:last-child { background-position-x: 105px; opacity: .65; }
+.fx-fog > i { inset: 0 -40%; background: linear-gradient(180deg, transparent 8%, var(--cloud) 26%, transparent 44%, var(--cloud) 66%, transparent 88%); -webkit-mask: linear-gradient(90deg, transparent, #000 25%, rgba(0, 0, 0, .4) 50%, #000 75%, transparent); mask: linear-gradient(90deg, transparent, #000 25%, rgba(0, 0, 0, .4) 50%, #000 75%, transparent); }
+.fx-wind > i { inset: 0 0 0 -320px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-opacity='.6'%3E%3Cpath d='M20 34h90q16 0 16-12M150 96h70M60 148h110q14 0 14 10'/%3E%3C/g%3E%3C/svg%3E"); }
+.fx-wind > i:last-child { background-position-y: 80px; opacity: .5; }
+.fx-bolt > i { opacity: 0; background: radial-gradient(90% 90% at 55% 0, rgba(255, 255, 255, .85), transparent 70%); }
+.fx-bolt > i:last-child { display: none; }
+
+/* Still pictures for anyone who asked their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-sun > i:first-child { animation: sky-breathe 7s ease-in-out infinite alternate; }
+  .fx-sun > i:last-child { animation: sky-turn 90s linear infinite; }
+  .fx-stars > i { animation: sky-twinkle 4s ease-in-out infinite alternate; }
+  .fx-stars > i:last-child { animation-duration: 6.5s; animation-direction: alternate-reverse; }
+  .fx-clouds > i, .fx-overcast > i { animation: sky-drift 38s ease-in-out infinite alternate; }
+  .fx-clouds > i:last-child, .fx-overcast > i:last-child { animation-duration: 56s; animation-direction: alternate-reverse; }
+  .fx-rain > i { animation: sky-rain .9s linear infinite; }
+  .fx-rain > i:last-child { animation-duration: 1.3s; }
+  .fx-heavy > i { animation: sky-rain .65s linear infinite; }
+  .fx-heavy > i:last-child { animation-duration: .8s; }
+  .fx-snow > i { animation: sky-snow 11s linear infinite; }
+  .fx-snow > i:last-child { animation-duration: 17s; }
+  .fx-fog > i { animation: sky-drift 26s ease-in-out infinite alternate; }
+  .fx-fog > i:last-child { animation-direction: alternate-reverse; animation-duration: 34s; }
+  .fx-wind > i { animation: sky-wind 5s linear infinite; }
+  .fx-wind > i:last-child { animation-duration: 8s; }
+  .fx-bolt > i { animation: sky-bolt 11s linear infinite; }
+}
+@keyframes sky-breathe { from { opacity: .8; transform: scale(.96); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes sky-turn { to { transform: rotate(360deg); } }
+@keyframes sky-twinkle { from { opacity: .35; } to { opacity: 1; } }
+@keyframes sky-drift { from { transform: translateX(-9%); } to { transform: translateX(12%); } }
+@keyframes sky-rain { from { transform: skewX(-9deg) translateY(0); } to { transform: skewX(-9deg) translateY(200px); } }
+@keyframes sky-snow { from { transform: translate(0, 0); } 50% { transform: translate(14px, 100px); } to { transform: translate(0, 200px); } }
+@keyframes sky-wind { to { transform: translateX(320px); } }
+/* One soft double flicker every eleven seconds: well under the three flashes a second that can be harmful. */
+@keyframes sky-bolt { 0%, 90%, 100% { opacity: 0; } 92% { opacity: .5; } 94% { opacity: .1; } 96% { opacity: .35; } }
