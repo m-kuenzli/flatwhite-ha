@@ -62,3 +62,18 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .glyph ha-icon { --mdc-icon-size: 58px; }
   .day { grid-template-columns: 44px 26px 36px 26px minmax(40px, 1fr) 26px; gap: 6px; }
 }
+
+/* Fork, one page (fit.ts): half the height, still side by side. */
+:host([fit]) .weather { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px 20px; padding: 14px 18px; border-radius: 26px; }
+:host([fit]) .left { gap: 8px; }
+:host([fit]) .glyph { width: 60px; height: 60px; }
+:host([fit]) .glyph ha-icon { --mdc-icon-size: 56px; }
+:host([fit]) .temp { font-size: 46px; }
+:host([fit]) .cond { font-size: 15px; margin-top: 3px; }
+:host([fit]) .range { font-size: 12px; margin-top: 0; }
+:host([fit]) .fact { font-size: 12px; padding: 4px 9px 4px 7px; }
+:host([fit]) .hours { margin-top: auto; padding: 7px 4px; }
+:host([fit]) .hour { gap: 1px; }
+:host([fit]) .days { gap: 0; }
+:host([fit]) .day { grid-template-columns: 44px 24px 40px 26px minmax(30px, 1fr) 26px; gap: 5px; padding: 4px 2px; }
+:host([fit]) :is(.dname, .dlow, .dhigh) { font-size: 13px; }

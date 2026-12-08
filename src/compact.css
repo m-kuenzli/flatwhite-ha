@@ -48,3 +48,12 @@
 /* The espresso tile is the narrowest: the countdown says what the ring would, so the name gets its room. */
 :host([compact]) .espresso .ring { display: none; }
 :host([compact]) .espresso h2 { white-space: normal; }
+
+/* One page (fit.ts): the tiles share the screen's height, so they sit tighter. */
+:host([fit]) :is(.dishwasher, .tv) { grid-template-columns: 84px minmax(0, 1fr); gap: 6px 14px; padding: 12px 14px; border-radius: 26px; }
+:host([fit]) .tv { grid-template-columns: 104px minmax(0, 1fr); }
+:host([fit]) .drawing svg { height: 92px; }
+:host([fit]) .product { max-height: 92px; max-width: 84px; }
+:host([fit]) h2 { font-size: 16px; }
+:host([fit]) .espresso h2 { white-space: nowrap; }
+:host([fit]) :is(.primary, .secondary) { padding: 7px 8px; }

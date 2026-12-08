@@ -1,0 +1,54 @@
+/* ---------- Fork: one page, nothing to scroll (fit.ts) ---------- */
+.fit-hidden { display: none !important; }
+.home.fit { height: var(--fit-height); min-height: 0; padding: 14px 18px 14px 14px; gap: 14px; overflow: hidden; grid-template-rows: minmax(0, 1fr); }
+.home.fit.unfolded { height: auto; min-height: var(--fit-height); overflow: visible; }
+.fit main { min-height: 0; }
+.fit .rail { top: 14px; }
+.fit .page-header { flex: none; align-items: center; margin: 0 4px 10px; gap: 18px; min-height: 62px; }
+.fit .page-header > div:first-child { flex: none; max-width: 60%; }
+.fit .date { font-size: 13px; margin-bottom: 2px; }
+.fit h1 { font-size: 28px; }
+.fit .summary { font-size: 13px; margin-top: 2px; }
+.fit:not(.map-page) .summary { display: none; }
+.fit .clock { font-size: 46px; }
+.fit .page-header > .activities { flex: 1; min-width: 0; margin: 0; padding: 4px 40px 4px 4px; }
+.fit .page-header:has(> .activities:empty) { justify-content: space-between; }
+.fit .activity-icon { width: 38px; height: 38px; }
+.fit .activity-control { width: 38px; height: 38px; }
+.fit .activity-title { font-size: 14px; }
+.fit .dock { flex: none; bottom: 0; margin-top: 12px; }
+.fit main > :has(+ .dock) { margin-bottom: 0; }
+.fit .bento { flex: 1 1 0; min-height: 0; gap: 12px; }
+.fit:not(.map-page) .bento { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(var(--fit-rows, 1), minmax(0, 1fr)); }
+.fit.unfolded:not(.map-page) .bento { flex: none; grid-template-rows: repeat(var(--fit-rows, 1), minmax(28px, auto)); }
+.fit:not(.unfolded) .bento > * { min-height: 0; height: 100%; }
+.fit:not(.map-page) .bento { column-gap: 12px; }
+.fit .lights-section { margin: 0; display: flex; flex-direction: column; }
+.fit .section-heading { margin: 0 6px 6px; flex: none; }
+.fit .section-heading h2 { font-size: 17px; }
+.fit .bento .lights-grid { flex: 1; min-height: 0; gap: 10px; grid-template-columns: repeat(var(--fit-cols, 4), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.fit .light-tile { min-height: 0; padding: 10px 12px; border-radius: 22px; }
+.fit .tile-top { align-items: center; margin-bottom: 0; }
+.fit .power-toggle { width: 36px; height: 36px; }
+.fit .power-toggle ha-icon { --mdc-icon-size: 20px; }
+.fit .device-state { padding: 0; font-size: 11.5px; text-align: right; }
+.fit .device-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.fit .brightness { padding-top: 4px; }
+/* A room's tile in two lines: the switch beside its name and state, then the slider and scenes. */
+.fit .group-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 8px; align-items: center; padding: 10px; }
+.fit .group-tile > .tile-top { display: contents; }
+.fit .group-tile > .tile-top > * { position: relative; z-index: 1; }
+.fit .group-tile .power-toggle { grid-row: 1 / 3; grid-column: 1; width: 34px; height: 34px; }
+.fit .group-tile > .device-name { grid-row: 1; grid-column: 2; align-self: end; }
+.fit .group-tile .device-state { grid-row: 2; grid-column: 2; align-self: start; text-align: left; white-space: nowrap; }
+.fit .group-tile > .brightness { grid-row: 3; grid-column: 1 / -1; margin: 0; align-self: center; }
+.fit .group-tile > .scene-row { grid-row: 4; grid-column: 1 / -1; padding-top: 4px; }
+.fit .scene-chip { padding: 4px 9px; font-size: 11px; }
+.fit .media-card.compact { padding: 12px 16px; gap: 8px 14px; border-radius: 26px; }
+.fit .media-card.compact .album { flex-basis: 52px; height: 52px; border-radius: 14px; }
+.fit .media-card.compact .track-title { font-size: 15px; }
+
+/* ---------- Fork: full-page cards: fuel prices, people (map-pages.ts) ---------- */
+.home.map-page .bento { grid-template-columns: minmax(0, 1fr); }
+.home.map-page .bento > * { grid-column: 1 / -1; min-height: 0; }
+.home.map-page.fit .bento { grid-template-rows: minmax(0, 1fr); }

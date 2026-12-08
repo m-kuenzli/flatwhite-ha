@@ -263,6 +263,19 @@ tile_size: normal        # back to full-height tiles (default: compact)
 weather_effects: false   # no moving sky (default: on)
 ```
 
+## One page, fuel prices and people (this fork)
+
+On a tablet or computer the overview fills the screen without scrolling: weather and lights on the left, the half-height tiles on the right, scaled down if they still don't fit. With a light tile per room, the rooms list steps aside. Phones scroll as before.
+
+**Heating** shows every thermostat that has an area: the temperature now, and − / + for the target. An area without one shows the temperature sensor chosen for it in Home Assistant.
+
+Two pages can join the room bar: **Fuel** (Home Assistant's Tankerkönig integration: map and prices, cheapest first; on its own once there are stations) and **People** (everyone in Home Assistant with a location; on request).
+
+```yaml
+one_page: false          # back to the scrolling overview (default: on)
+pages: [fuel, people]    # which pages to show, or false for none (default: fuel)
+```
+
 ## What's on the TV (this fork)
 
 While the TV is on, its screen shows the running app or input. TVs that report it themselves just work. Home Assistant's Samsung TV integration doesn't, so add the SmartThings integration too; with one TV in it, it's found on its own. Or name any sensor whose state is the app:
