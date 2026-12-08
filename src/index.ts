@@ -11,6 +11,8 @@ import {FlatwhitePrinterCard} from './printer';
 import {FlatwhiteNetworkCard} from './network';
 import {FlatwhiteEnergyCard} from './energy';
 import {FlatwhiteFuelPage,FlatwhitePeoplePage} from './map-pages';
+import {FlatwhiteHeatingCard} from './heating';
+if(!customElements.get('flatwhite-heating-card'))customElements.define('flatwhite-heating-card',FlatwhiteHeatingCard);
 // Fork: the Fuel and People pages.
 if(!customElements.get('flatwhite-fuel-page'))customElements.define('flatwhite-fuel-page',FlatwhiteFuelPage);
 if(!customElements.get('flatwhite-people-page'))customElements.define('flatwhite-people-page',FlatwhitePeoplePage);

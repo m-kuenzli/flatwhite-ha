@@ -1,13 +1,13 @@
 import css from './map-pages.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
-import { deviceClasses } from './appliances';
+import { deviceClasses, flip } from './appliances';
 import { el, icon, loadPrefs, moreInfo, savePrefs, setChildren, type Entity, type Hass } from './types';
 
 /*
  * Full pages with a map (fork addition), in the room bar after Overview:
  *  - Fuel: the petrol stations of Home Assistant's Tankerkönig integration, cheapest first;
  *  - People: where the people in Home Assistant are, from whatever tracks them (the companion app, iCloud…).
- * A page appears once there is something to show. The map is Home Assistant's own map card.
+ * Fuel appears once there are stations; People when the YAML asks for it. The map is Home Assistant's own map card.
  */
 export type PageKey = 'fuel' | 'people';
 export interface Page { id: string; key: PageKey; name: string; icon: string; }
@@ -103,11 +103,11 @@ export function ago(iso: string | undefined, now = Date.now()) {
   return min < 2 ? 'now' : min < 60 ? `${min} min ago` : min < 1440 ? `${Math.floor(min / 60)} h ago` : `${Math.floor(min / 1440)} d ago`;
 }
 
-/** The pages to offer. `wanted` is the YAML's `pages:`; without it, each page with something to show. */
+/** The pages to offer. `wanted` is the YAML's `pages:`; without it, Fuel once there are stations. People only on request (`pages: [fuel, people]`), as it shows where someone is. */
 export function mapPages(hass: Hass | undefined, wanted?: false | PageKey[]): Page[] {
   if (!hass || wanted === false) return [];
   if (wanted) return PAGES.filter((p) => wanted.includes(p.key));
-  return PAGES.filter((p) => p.key === 'fuel' ? fuelEntities(hass).prices.length > 0 : Object.values(hass.states).some((e) => e.entity_id.startsWith('person.') && coordinate(e.attributes.latitude) !== undefined));
+  return PAGES.filter((p) => p.key === 'fuel' && fuelEntities(hass).prices.length > 0);
 }
 
 /* ---------- The page ---------- */
@@ -142,8 +142,8 @@ abstract class MapPage extends HTMLElement {
       this.card.append(this.mapBox, side);
       this.root.append(style, this.card);
     }
-    this.card.classList.toggle('dark', dark);
-    this.card.classList.toggle('light', !dark);
+    flip(this.card, 'dark', dark);
+    flip(this.card, 'light', !dark);
     this.update(this.data);
     void this.showMap(this.entities(this.data), dark);
   }

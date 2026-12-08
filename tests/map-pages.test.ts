@@ -30,7 +30,7 @@ function home() {
 }
 
 describe('one page', () => {
-  test('weather and lights share the height of five tiles', () => expect(fitRows([2, 3], 5)).toEqual({ rows: 5, left: [2, 3], right: 1 }));
+  test('weather and lights share the height of five tiles', () => expect(fitRows([7, 3, 10], 5)).toEqual({ rows: 20, left: [7, 3, 10], right: 4 }));
   test('the left column always fills every row', () => {
     for (let l = 1; l <= 5; l++) for (let r = 0; r <= 8; r++) {
       const p = fitRows(Array(l).fill(2), r);
@@ -75,7 +75,8 @@ describe('people', () => {
     expect(ago(undefined, now)).toBe('');
   });
   test('pages appear when there is something to show, or as the YAML says', () => {
-    expect(mapPages(home()).map((p) => p.key)).toEqual(['fuel', 'people']);
+    expect(mapPages(home()).map((p) => p.key)).toEqual(['fuel']);
+    expect(mapPages(home(), ['fuel', 'people']).map((p) => p.key)).toEqual(['fuel', 'people']);
     expect(mapPages({ ...home(), states: {}, entities: {} })).toEqual([]);
     expect(mapPages(home(), ['people']).map((p) => p.key)).toEqual(['people']);
     expect(mapPages(home(), false)).toEqual([]);

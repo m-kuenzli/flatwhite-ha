@@ -267,11 +267,13 @@ weather_effects: false   # no moving sky (default: on)
 
 On a tablet or computer the overview fills the screen without scrolling: weather and lights on the left, the half-height tiles on the right, scaled down if they still don't fit. With a light tile per room, the rooms list steps aside. Phones scroll as before.
 
-Two pages join the room bar when there is something to show: **Fuel** (Home Assistant's Tankerkönig integration: map and prices, cheapest first) and **People** (everyone in Home Assistant with a location).
+**Heating** shows every thermostat that has an area: the temperature now, and − / + for the target. An area without one shows the temperature sensor chosen for it in Home Assistant.
+
+Two pages can join the room bar: **Fuel** (Home Assistant's Tankerkönig integration: map and prices, cheapest first; on its own once there are stations) and **People** (everyone in Home Assistant with a location; on request).
 
 ```yaml
 one_page: false          # back to the scrolling overview (default: on)
-pages: [people]          # which pages to show, or false for none (default: automatic)
+pages: [fuel, people]    # which pages to show, or false for none (default: fuel)
 ```
 
 ## What's on the TV (this fork)

@@ -323,9 +323,13 @@ Nur zu schrumpfen wäre wie ein Plakat auf eine Briefmarke zu drucken. Besser is
 umsortieren (Wetter und Licht links, Geräte rechts), Doppeltes weglassen (die Raumliste; die Räume stehen schon
 als Licht-Kacheln da), und erst ganz zum Schluss ein wenig zusammendrücken. Zurück: `one_page: false`.
 
-**Tankstellen und Personen** (`map-pages.ts`). Zwei neue Seiten in der Leiste unten. Sie erscheinen von selbst,
-sobald Home Assistant Daten dafür hat: Tankstellen über die Integration **Tankerkönig**, Personen über die
-**Home-Assistant-App** auf dem Handy. Die Karte ist die von Home Assistant, wir mussten keine eigene bauen.
+**Tankstellen und Personen** (`map-pages.ts`). Zwei neue Seiten für die Leiste unten. Tankstellen erscheinen
+von selbst, sobald die Integration **Tankerkönig** läuft. Personen sind vorbereitet, aber noch ausgeschaltet
+(einschalten: `pages: [fuel, people]`). Die Karte ist die von Home Assistant, wir mussten keine eigene bauen.
+
+**Heizung** (`heating.ts`). Eine Leiste unter dem Wetter: Temperatur je Raum, mit − und + für die Wunschtemperatur.
+Wer dreimal tippt, löst nur **einen** Funkbefehl aus: Die Kachel wartet kurz, wie ein Kellner, der erst die ganze
+Bestellung aufnimmt, bevor er in die Küche läuft. Das schont die Batterien der Thermostate.
 
 **Was man daraus lernen kann:**
 - **Messen statt raten.** Der Code prüft nach dem Aufbau, ob irgendwo Inhalt übersteht, und verkleinert nur so

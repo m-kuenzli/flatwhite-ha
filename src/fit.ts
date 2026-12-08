@@ -6,11 +6,12 @@
  * Customise and `one_page: false` keep the normal scrolling page. Unfolding a tile lets the page scroll until it's folded.
  */
 const MIN_WIDTH = 860, MIN_HEIGHT = 560, MIN_ZOOM = .6;
-const WIDE = 'flatwhite-weather-card,.lights-section,.rooms-card,flatwhite-energy-card,flatwhite-network-card,.glances';
+const WIDE = 'flatwhite-weather-card,flatwhite-heating-card,.lights-section,.rooms-card,flatwhite-energy-card,flatwhite-network-card,.glances';
 
 /** How many grid rows there are, and how many each left-hand card (by weight) and each right-hand tile takes. */
 export function fitRows(weights: number[], right: number) {
-  const rows = right ? right * Math.ceil(Math.max(1, weights.length) / right) : weights.length;
+  // Four rows to a tile, so the left-hand cards can end between two tiles.
+  const rows = right ? right * Math.max(4, Math.ceil(weights.length / right)) : weights.reduce((a, b) => a + b, 0);
   const total = weights.reduce((a, b) => a + b, 0);
   const left = weights.map((w) => Math.max(1, Math.floor(rows * w / total)));
   // Spare rows go to the heaviest card; with too many taken, the biggest gives them back.
@@ -99,7 +100,7 @@ export class PageFit {
     const order = (c: HTMLElement) => Number(getComputedStyle(c).order) || 0;
     shown.sort((a, b) => order(a) - order(b));
     const left = shown.filter((c) => c.matches(WIDE)), right = shown.filter((c) => !c.matches(WIDE));
-    const plan = fitRows(left.map((c) => c.matches('.lights-section') ? 3 : 2), right.length);
+    const plan = fitRows(left.map((c) => c.matches('.lights-section') ? 10 : c.matches('flatwhite-heating-card') ? 3 : 7), right.length);
     this.bento.style.setProperty('--fit-rows', String(plan.rows));
     let row = 1;
     left.forEach((c, i) => { c.style.gridColumn = right.length ? '1' : '1 / -1'; c.style.gridRow = `${row} / span ${plan.left[i]}`; row += plan.left[i]; });
