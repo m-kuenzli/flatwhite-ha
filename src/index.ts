@@ -10,6 +10,10 @@ import {FlatwhiteWeatherCard} from './weather';
 import {FlatwhitePrinterCard} from './printer';
 import {FlatwhiteNetworkCard} from './network';
 import {FlatwhiteEnergyCard} from './energy';
+import {FlatwhiteFuelPage,FlatwhitePeoplePage} from './map-pages';
+// Fork: the Fuel and People pages.
+if(!customElements.get('flatwhite-fuel-page'))customElements.define('flatwhite-fuel-page',FlatwhiteFuelPage);
+if(!customElements.get('flatwhite-people-page'))customElements.define('flatwhite-people-page',FlatwhitePeoplePage);
 if(!customElements.get('flatwhite-coffee-card'))customElements.define('flatwhite-coffee-card',FlatwhiteCoffeeCard);
 // The home card creates the Tesla card with `new`, so the element must be defined before any home card builds.
 if(!customElements.get('flatwhite-tesla-card'))customElements.define('flatwhite-tesla-card',FlatwhiteTeslaCard);

@@ -316,6 +316,23 @@ Geräte & Dienste → Integration hinzufügen → SmartThings*. Flatwhite findet
 - **Lieber nichts als etwas Falsches.** „Merk dir die zuletzt angetippte App“ wäre einfach gewesen, aber mit der
   echten Fernbedienung umgeschaltet, würde die Kachel lügen. Unbekannt heißt deshalb: kein Logo.
 
+### 3.7 Alles auf eine Seite, Tankstellen, Personen (8. Dezember 2026)
+
+**Eine Seite ohne Scrollen** (`fit.ts`, `fit.css`). Die Übersicht war 1886 Pixel hoch, das iPad zeigt knapp 970.
+Nur zu schrumpfen wäre wie ein Plakat auf eine Briefmarke zu drucken. Besser ist **Kofferpacken**: erst
+umsortieren (Wetter und Licht links, Geräte rechts), Doppeltes weglassen (die Raumliste; die Räume stehen schon
+als Licht-Kacheln da), und erst ganz zum Schluss ein wenig zusammendrücken. Zurück: `one_page: false`.
+
+**Tankstellen und Personen** (`map-pages.ts`). Zwei neue Seiten in der Leiste unten. Sie erscheinen von selbst,
+sobald Home Assistant Daten dafür hat: Tankstellen über die Integration **Tankerkönig**, Personen über die
+**Home-Assistant-App** auf dem Handy. Die Karte ist die von Home Assistant, wir mussten keine eigene bauen.
+
+**Was man daraus lernen kann:**
+- **Messen statt raten.** Der Code prüft nach dem Aufbau, ob irgendwo Inhalt übersteht, und verkleinert nur so
+  weit wie nötig. Deshalb passt es hochkant, quer und mit offener Seitenleiste.
+- **Ein Standort ohne Uhrzeit ist wertlos.** „Zuhause“ von vor drei Stunden ist etwas anderes als von eben.
+  Deshalb steht immer dabei, wann sich das Handy zuletzt gemeldet hat.
+
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

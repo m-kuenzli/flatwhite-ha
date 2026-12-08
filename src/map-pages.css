@@ -1,0 +1,33 @@
+/* Fork: full pages with a map (map-pages.ts). */
+:host { display: block; height: 100%; container-type: inline-size; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:is(button, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+ha-icon { --mdc-icon-size: 20px; }
+.map-card { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 14px; color: var(--fg); }
+.map, .side { min-height: 0; border-radius: 28px; overflow: hidden; background: var(--glass); box-shadow: inset 0 0 0 1px var(--rim-low), 0 14px 34px -16px var(--drop); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); }
+.map { position: relative; min-height: 420px; }
+.map > * { position: absolute; inset: 0; --ha-card-border-radius: 28px; --ha-card-border-width: 0; }
+.map[hidden] + .side { grid-column: 1 / -1; }
+.side { display: flex; flex-direction: column; padding: 12px; }
+.tools { display: flex; gap: 6px; padding: 2px 2px 10px; }
+.tools:empty { display: none; }
+.chip { flex: 1; border: 0; border-radius: 999px; padding: 10px 8px; background: var(--well); font-size: 14px; font-weight: 650; }
+.chip.selected { background: var(--active); color: var(--active-fg); }
+.list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+.row { flex: none; display: flex; align-items: center; border-radius: 18px; background: var(--well); }
+.row.best { box-shadow: inset 0 0 0 2px var(--active); }
+.row.closed .open { opacity: .5; }
+.open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 11px 4px 11px 14px; text-align: left; border-radius: inherit; }
+.text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.text b { font-size: 15px; font-weight: 650; }
+.text small { font-size: 12px; color: var(--muted); }
+.text :is(b, small) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.price { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price sup { font-size: .6em; }
+.go { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); border-radius: 50%; }
+.face { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 19px; font-weight: 650; background: var(--active); color: var(--active-fg); }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.note { margin: 8px; font-size: 14px; color: var(--muted); }
+@container (max-width: 760px) { .map-card { height: auto; grid-template-columns: minmax(0, 1fr); } .map { min-height: 52vh; } }
