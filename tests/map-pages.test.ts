@@ -59,6 +59,10 @@ describe('fuel', () => {
     page.hass = home();
     expect(mo.takeRecords().length).toBe(0);
   });
+  test('the map shows each price without the euro sign, so it fits the marker', () => {
+    const page = document.createElement('test-fuel-page') as any;
+    expect(page.entities(home())).toEqual([{ entity: 'sensor.a_e10', name: '1,749' }, { entity: 'sensor.b_e10', name: '1,689' }]);
+  });
 });
 
 describe('people', () => {

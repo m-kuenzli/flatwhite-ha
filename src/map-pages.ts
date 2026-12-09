@@ -192,6 +192,7 @@ abstract class MapPage extends HTMLElement {
 }
 
 export class FlatwhiteFuelPage extends MapPage {
+  connectedCallback() { this.classList.add('fuel'); super.connectedCallback(); }
   private prefs = loadPrefs('flatwhite-fuel');
   private get fuel(): Fuel { return FUELS.some(([f]) => f === this.prefs.fuel) ? this.prefs.fuel as Fuel : 'e10'; }
 
@@ -224,7 +225,10 @@ export class FlatwhiteFuelPage extends MapPage {
     }) : [el('p', 'note', 'Add the Tankerkönig integration in Home Assistant to see petrol stations here.')]);
   }
   protected entities(hass: Hass) {
-    return fuelStations(hass, this.fuel).filter((s) => s.lat !== undefined).map((s) => s.entity).sort().map((entity) => ({ entity, label_mode: 'state' }));
+    // The map's marker is a small square: "1,819 €" doesn't fit, "1,819" does (the marker takes a given name as it is).
+    const price = new Intl.NumberFormat(hass.locale?.language, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    return fuelStations(hass, this.fuel).filter((s) => s.lat !== undefined).sort((a, b) => a.entity.localeCompare(b.entity))
+      .map((s) => ({ entity: s.entity, name: s.price === undefined ? '–' : price.format(s.price) }));
   }
 }
 
