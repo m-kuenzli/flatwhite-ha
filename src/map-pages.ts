@@ -1,19 +1,22 @@
 import css from './map-pages.css' with { type: 'text' };
 import glass from './glass.css' with { type: 'text' };
 import { deviceClasses, flip } from './appliances';
+import { FlatwhitePackstationPage, hasPackstations } from './packstation';
 import { el, icon, loadPrefs, moreInfo, savePrefs, setChildren, type Entity, type Hass } from './types';
 
 /*
  * Full pages with a map (fork addition), in the room bar after Overview:
  *  - Fuel: the petrol stations of Home Assistant's Tankerkönig integration, cheapest first;
- *  - People: where the people in Home Assistant are, from whatever tracks them (the companion app, iCloud…).
+ *  - People: where the people in Home Assistant are, from whatever tracks them (the companion app, iCloud…);
+ *  - Packstation: free compartments at DHL Packstations (packstation.ts; no map, the integration gives no position).
  * Fuel appears once there are stations; People when the YAML asks for it. The map is Home Assistant's own map card.
  */
-export type PageKey = 'fuel' | 'people';
+export type PageKey = 'fuel' | 'people' | 'packstation';
 export interface Page { id: string; key: PageKey; name: string; icon: string; }
 const PAGES: Page[] = [
   { id: 'page:fuel', key: 'fuel', name: 'Fuel', icon: 'mdi:gas-station-outline' },
   { id: 'page:people', key: 'people', name: 'People', icon: 'mdi:map-marker-account-outline' },
+  { id: 'page:packstation', key: 'packstation', name: 'Packstation', icon: 'mdi:package-variant-closed' },
 ];
 
 /* ---------- Fuel ---------- */
@@ -103,11 +106,11 @@ export function ago(iso: string | undefined, now = Date.now()) {
   return min < 2 ? 'now' : min < 60 ? `${min} min ago` : min < 1440 ? `${Math.floor(min / 60)} h ago` : `${Math.floor(min / 1440)} d ago`;
 }
 
-/** The pages to offer. `wanted` is the YAML's `pages:`; without it, Fuel once there are stations. People only on request (`pages: [fuel, people]`), as it shows where someone is. */
+/** The pages to offer. `wanted` is the YAML's `pages:`; without it, Fuel and Packstation once there are stations. People only on request (`pages: [fuel, people]`), as it shows where someone is. */
 export function mapPages(hass: Hass | undefined, wanted?: false | PageKey[]): Page[] {
   if (!hass || wanted === false) return [];
   if (wanted) return PAGES.filter((p) => wanted.includes(p.key));
-  return PAGES.filter((p) => p.key === 'fuel' && fuelEntities(hass).prices.length > 0);
+  return PAGES.filter((p) => (p.key === 'fuel' && fuelEntities(hass).prices.length > 0) || (p.key === 'packstation' && hasPackstations(hass)));
 }
 
 /* ---------- The page ---------- */
@@ -251,4 +254,6 @@ export class FlatwhitePeoplePage extends MapPage {
   }
 }
 
-export function pageCard(key: PageKey): MapPage { return key === 'fuel' ? new FlatwhiteFuelPage() : new FlatwhitePeoplePage(); }
+export function pageCard(key: PageKey): HTMLElement & { hass: Hass } {
+  return key === 'fuel' ? new FlatwhiteFuelPage() : key === 'packstation' ? new FlatwhitePackstationPage() : new FlatwhitePeoplePage();
+}
