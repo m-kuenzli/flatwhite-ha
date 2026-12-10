@@ -269,11 +269,15 @@ On a tablet or computer the overview fills the screen without scrolling: weather
 
 **Heating** shows every thermostat that has an area: the temperature now, and − / + for the target. An area without one shows the temperature sensor chosen for it in Home Assistant.
 
-Two pages can join the room bar: **Fuel** (Home Assistant's Tankerkönig integration: map and prices, cheapest first; on its own once there are stations) and **People** (everyone in Home Assistant with a location; on request).
+Three pages can join the room bar:
+
+- **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.
+- **Packstation**: free S, M, L and XL compartments at DHL Packstations, from the [DHL Packstation Availability](https://github.com/TylonHH/dhl-packstation-availability) integration (add it once per station). Appears on its own once there are stations. DHL's numbers come from an undocumented source and not every station reports them.
+- **People**: everyone in Home Assistant with a location. Only on request.
 
 ```yaml
-one_page: false          # back to the scrolling overview (default: on)
-pages: [fuel, people]    # which pages to show, or false for none (default: fuel)
+one_page: false                       # back to the scrolling overview (default: on)
+pages: [fuel, packstation, people]    # which pages to show, or false for none (default: fuel and packstation, when found)
 ```
 
 ## What's on the TV (this fork)

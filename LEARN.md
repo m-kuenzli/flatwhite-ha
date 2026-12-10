@@ -337,6 +337,31 @@ Bestellung aufnimmt, bevor er in die Küche läuft. Das schont die Batterien der
 - **Ein Standort ohne Uhrzeit ist wertlos.** „Zuhause“ von vor drei Stunden ist etwas anderes als von eben.
   Deshalb steht immer dabei, wann sich das Handy zuletzt gemeldet hat.
 
+### 3.8 Packstation und ganze Preise auf der Tankstellen-Karte (10. Dezember 2026)
+
+**Packstation** (`packstation.ts`, `packstation.css`). Eine eigene Seite zeigt je Packstation, wie viele Fächer
+in S, M, L und XL frei sind. Die Fächer sind als Türen gezeichnet: S niedrig, XL hoch, wie an der Station.
+Grün heißt frei, rot heißt voll, ein Strich heißt „DHL hat nichts gemeldet“.
+
+Woher die Zahlen kommen: Flatwhite fragt DHL **nicht selbst**. Das macht die Integration
+**DHL Packstation Availability** (von TylonHH, über den Marketplace). Sie fragt alle 15 Minuten den
+Standortfinder auf dhl.de ab und legt pro Station Sensoren an. Wir lesen nur diese Sensoren, wie beim Wetter:
+Der Wetterdienst misst, wir zeigen schön an. Das hat zwei Gründe: Der Browser auf dem iPad darf ohnehin nicht
+einfach bei dhl.de anfragen, und wenn DHL etwas ändert, repariert das die Integration, nicht wir.
+
+Wichtig: Das ist **keine offizielle Schnittstelle**. DHL kann sie jederzeit ändern. Und nicht jede Station
+meldet Zahlen. Hat DHL einer Station keinen Ortsnamen gegeben (wie „LIDL Markt“), heißt sie nach ihrer Straße.
+
+**Ganze Preise auf der Karte** (`map-pages.ts`). Die Blasen der Karte sind 48 Pixel breit, gedacht für
+Initialen wie „MK“. „1,819 €“ passte nicht hinein und wurde zu „,819“. Jetzt steht dort „1,819“ in kleinerer
+Schrift; das Euro-Zeichen steht weiter in der Liste daneben.
+
+**Was man daraus lernen kann:**
+- **Nicht jede Arbeit selbst machen.** Daten holen und Daten zeigen sind zwei Aufgaben. Wer beides trennt,
+  muss bei einer Änderung nur einen Teil anfassen.
+- **„Unbekannt“ ist nicht „null“.** Ein fehlender Wert wird als Strich gezeigt, nie als 0. Sonst glaubt man,
+  die Station sei voll, obwohl nur die Antwort fehlt.
+
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben
