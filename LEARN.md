@@ -350,7 +350,7 @@ Der Wetterdienst misst, wir zeigen schön an. Das hat zwei Gründe: Der Browser 
 einfach bei dhl.de anfragen, und wenn DHL etwas ändert, repariert das die Integration, nicht wir.
 
 Wichtig: Das ist **keine offizielle Schnittstelle**. DHL kann sie jederzeit ändern. Und nicht jede Station
-meldet Zahlen (die Nummer 143 an der Harleshäuser Straße kennt DHL zum Beispiel gar nicht).
+meldet Zahlen. Hat DHL einer Station keinen Ortsnamen gegeben (wie „LIDL Markt“), heißt sie nach ihrer Straße.
 
 **Ganze Preise auf der Karte** (`map-pages.ts`). Die Blasen der Karte sind 48 Pixel breit, gedacht für
 Initialen wie „MK“. „1,819 €“ passte nicht hinein und wurde zu „,819“. Jetzt steht dort „1,819“ in kleinerer

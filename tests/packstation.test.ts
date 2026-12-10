@@ -16,25 +16,28 @@ function home(s = '4') {
     e('sensor.a_s', s, at), e('sensor.a_m', '0', at), e('sensor.a_l', '2', at), e('sensor.a_xl', '1', at), e('sensor.a_total', String(+s + 3), at), e('sensor.a_cap', '50'),
     e('sensor.b_s', '7'), e('sensor.b_m', '3'), e('sensor.b_l', '0'), e('sensor.b_xl', 'unavailable'), e('sensor.b_total', 'unavailable'),
     e('sensor.a_samples', '3'),
+    e('sensor.c_s', '1', { address: 'Dorfstraße 2, 12345 Beispieldorf' }),
   ];
   const r = (device: string, translation_key: string) => ({ platform: P, device_id: device, translation_key });
   return {
     states: Object.fromEntries(list.map((x) => [x.entity_id, x])), locale: { language: 'de-DE' }, callService: async () => {},
     entities: {
       'sensor.a_s': r('a', 'free_s'), 'sensor.a_m': r('a', 'free_m'), 'sensor.a_l': r('a', 'free_l'), 'sensor.a_xl': r('a', 'free_xl'), 'sensor.a_total': r('a', 'free_total'), 'sensor.a_cap': r('a', 'capacity'),
-      'sensor.a_samples': r('a', 'average_monday'),
+      'sensor.a_samples': r('a', 'average_monday'), 'sensor.c_s': r('c', 'free_s'),
       'sensor.b_s': r('b', 'free_s'), 'sensor.b_m': r('b', 'free_m'), 'sensor.b_l': r('b', 'free_l'), 'sensor.b_xl': r('b', 'free_xl'), 'sensor.b_total': r('b', 'free_total'),
     },
     devices: {
       a: { name: 'DHL Packstation Supermarkt', identifiers: [[P, '1-12345101']] },
       b: { name: 'DHL Packstation Bahnhof', name_by_user: 'Am Bahnhof', identifiers: [[P, '1-12345205']] },
+      c: { name: 'DHL Packstation DHL Packstation', identifiers: [[P, '1-12345300']] },
     },
   } as any;
 }
 
 describe('packstation', () => {
   test('reads each station from its sensors', () => {
-    const [a, b] = packstations(home());
+    const [a, b, c] = packstations(home());
+    expect(c).toMatchObject({ name: 'Dorfstraße 2', number: '300' }); // DHL gave it no place name
     expect(a).toMatchObject({ name: 'Supermarkt', number: '101', address: 'Musterweg 1, 12345 Beispielstadt', free: { s: 4, m: 0, l: 2, xl: 1 }, total: 7, capacity: 50 });
     expect(b).toMatchObject({ name: 'Am Bahnhof', number: '205', free: { s: 7, m: 3, l: 0, xl: undefined }, total: undefined });
   });
@@ -48,7 +51,7 @@ describe('packstation', () => {
     document.body.append(page);
     page.hass = home();
     const cards = page.shadowRoot.querySelectorAll('.station');
-    expect(cards.length).toBe(2);
+    expect(cards.length).toBe(3);
     const counts = (c: Element) => [...c.querySelectorAll('.count')].map((n) => n.textContent);
     expect(counts(cards[0])).toEqual(['4', '0', '2', '1']);
     expect(counts(cards[1])).toEqual(['7', '3', '0', '–']);

@@ -63,13 +63,16 @@ export function packstations(hass: Hass | undefined): Packstation[] {
     const a = hass.states[any]?.attributes ?? {};
     // DHL's station id, e.g. "1-34246132": the last three digits are the number on the station.
     const key = (d.identifiers as [string, string][] | undefined)?.find(([domain]) => domain === PACKSTATION_PLATFORM)?.[1];
-    // The device is called "DHL Packstation <place>", e.g. "DHL Packstation LIDL Markt".
-    const name = String(d.name_by_user || d.name || 'Packstation').replace(/^DHL\s+/i, '').replace(/^(Packstation|DeinFach)\s+(?=\S)/i, '') || 'Packstation';
+    const address = typeof a.address === 'string' ? a.address : '';
+    // The device is called "DHL Packstation <place>", e.g. "DHL Packstation LIDL Markt". A station DHL gave no
+    // place is called "DHL Packstation DHL Packstation"; it goes by its street instead, e.g. "Dorfplatz 2".
+    const place = String(d.name_by_user || d.name || '').replace(/^DHL\s+/i, '').replace(/^(Packstation|DeinFach)\s+(?=\S)/i, '').trim();
+    const name = (/^(DHL\s+)?(Packstation|DeinFach)?$/i.test(place) ? address.split(',')[0].trim() : place) || 'Packstation';
     const free = Object.fromEntries(SIZES.map((s) => [s, count(hass.states[ids[s]]?.state)])) as Record<Size, number | undefined>;
     out.push({
       device, name, entity: any, free,
       number: key && /^\d+-\d+$/.test(key) ? key.slice(-3) : undefined,
-      address: typeof a.address === 'string' ? a.address : '',
+      address,
       total: count(hass.states[ids.total]?.state),
       capacity: count(hass.states[ids.capacity]?.state),
       updated: typeof a.source_timestamp === 'string' ? a.source_timestamp : undefined,
