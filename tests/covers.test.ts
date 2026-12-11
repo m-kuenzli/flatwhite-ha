@@ -58,6 +58,17 @@ describe('shutters', () => {
     expect(calls[0]).toEqual(['cover', 'close_cover', { entity_id: ['cover.awning', 'cover.bed', 'cover.kitchen'] }]);
     card.remove();
   });
+  test('floors: only those floors on the overview, under its own name, without All', () => {
+    const card = document.createElement('test-covers-card') as InstanceType<typeof FlatwhiteCoversCard>;
+    card.setConfig({ name: 'Rollos', floors: ['flat'] });
+    card.hass = home();
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    expect(root.querySelector('h2')!.textContent).toBe('Rollos');
+    expect([...root.querySelectorAll('.row .name')].map((n) => n.textContent)).toEqual(['Flat']);
+    expect(root.querySelector('.count')!.textContent).toBe('2 open · 1 closed');
+    card.remove();
+  });
   test("a room's page: a cell per shutter, a slider where it has a position", async () => {
     const hass = home();
     const card = document.createElement('test-covers-card') as InstanceType<typeof FlatwhiteCoversCard>;

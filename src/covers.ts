@@ -71,7 +71,9 @@ export function shutterStatus(s: Shutter) {
   return s.open ? 'Open' : 'Closed';
 }
 
-interface Config { exclude?: string[]; area?: string; }
+/** `floors`: on the overview only these floors (HA floor ids), and no All row. `name`: the tile's title. */
+export interface CoversConfig { exclude?: string[]; area?: string; name?: string; floors?: string[]; }
+type Config = CoversConfig;
 interface Cell { box: HTMLElement; status: HTMLElement; up: HTMLButtonElement; stop: HTMLButtonElement; down: HTMLButtonElement; range?: HTMLInputElement; }
 interface Row { up: HTMLButtonElement; down: HTMLButtonElement; ids: () => Shutter[]; }
 
@@ -93,7 +95,12 @@ export class FlatwhiteCoversCard extends HTMLElement {
   connectedCallback() { this.update(); }
   getCardSize() { return 2; }
 
-  private list() { return shutters(this.data, this.config.exclude, this.config.area); }
+  /** On the overview with `floors`, only the shutters on those floors count. */
+  private list() {
+    const all = shutters(this.data, this.config.exclude, this.config.area);
+    const only = !this.config.area && this.config.floors?.length ? this.config.floors : undefined;
+    return only ? all.filter((s) => s.floor && only.includes(s.floor)) : all;
+  }
 
   private async run(service: string, list: Shutter[], data: Record<string, unknown> = {}) {
     if (!list.length) return;
@@ -124,8 +131,9 @@ export class FlatwhiteCoversCard extends HTMLElement {
       this.rows.push({ up, down, ids: pick });
       return r;
     };
-    const out = [row('All', () => this.list())];
-    for (const f of shutterFloors(this.data, list)) out.push(row(f.name, () => this.list().filter((s) => s.floor === f.id)));
+    const only = this.config.floors?.length ? this.config.floors : undefined;
+    const out = only ? [] : [row('All', () => this.list())];
+    for (const f of shutterFloors(this.data, list)) if (!only || only.includes(f.id)) out.push(row(f.name, () => this.list().filter((s) => s.floor === f.id)));
     return out;
   }
 
@@ -163,10 +171,11 @@ export class FlatwhiteCoversCard extends HTMLElement {
       const style = el('style');
       style.textContent = css + glass;
       const head = el('header');
-      head.append(icon('mdi:window-shutter'), el('h2', '', 'Shutters'), this.count);
+      head.append(icon('mdi:window-shutter'), el('h2', 'title'), this.count);
       this.card.append(head, this.body);
       this.root.append(style, this.card);
     }
+    setText(this.root.querySelector('h2')!, this.config.name || 'Shutters');
     const dark = this.getAttribute('appearance') === 'dark';
     flip(this.card, 'dark', dark);
     flip(this.card, 'light', !dark);
@@ -177,7 +186,7 @@ export class FlatwhiteCoversCard extends HTMLElement {
     const open = list.filter((s) => s.open).length, shut = list.filter((s) => s.online && !s.open).length;
     setText(this.count, list.length ? [open && `${open} open`, shut && `${shut} closed`].filter(Boolean).join(' · ') : 'None');
     if (!room) {
-      setChildren(this.body, JSON.stringify(shutterFloors(this.data, list)), () => this.summary(list));
+      setChildren(this.body, JSON.stringify([shutterFloors(this.data, list), this.config.floors]), () => this.summary(list));
       for (const r of this.rows) {
         const mine = r.ids().filter((s) => s.online);
         disable(r.up, off || !mine.some((s) => s.canOpen));

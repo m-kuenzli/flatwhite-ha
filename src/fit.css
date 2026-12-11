@@ -52,3 +52,11 @@
 .home.map-page .bento { grid-template-columns: minmax(0, 1fr); }
 .home.map-page .bento > * { grid-column: 1 / -1; min-height: 0; }
 .home.map-page.fit .bento { grid-template-rows: minmax(0, 1fr); }
+
+/* ---------- Fork: a narrower right column, unless `narrow_tiles: false` (home.ts sets .wide-left) ---------- */
+.fit.wide-left:not(.map-page) .bento { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+/* Room tiles without scenes: the switch, name and state on one line, the slider below. */
+.fit .bento .lights-grid[data-slim] { grid-auto-rows: minmax(0, 108px); align-content: start; }
+.fit .lights-grid[data-slim] .group-tile { grid-template-rows: auto auto 1fr; }
+/* The favourite scenes above the lights: one tap each. */
+.fit .lights-section > .favorite-scenes { flex: none; padding: 0 2px 8px; }
