@@ -362,6 +362,41 @@ Schrift; das Euro-Zeichen steht weiter in der Liste daneben.
 - **„Unbekannt“ ist nicht „null“.** Ein fehlender Wert wird als Strich gezeigt, nie als 0. Sonst glaubt man,
   die Station sei voll, obwohl nur die Antwort fehlt.
 
+
+### 3.9 Kompakte Staubsauger-Kachel (11. Dezember 2026)
+
+**Der Roborock S50** ist über die Integration **Xiaomi Home** in Home Assistant. Die Anmeldung springt fest auf
+`homeassistant.local:8123` zurück; man ersetzt in der Adresszeile nur diesen Teil durch die echte Adresse, der
+Anmeldecode steckt im hinteren Teil.
+
+**Die neue Kachel** (`vacuum-compact.ts`, `vacuum-compact.css`). Die Original-Kachel ist für Dreame-Sauger mit
+Live-Karte und Räumen gebaut. Der S50 hat davon nichts, also zeigte sie leere Felder und keinen Akku. Jetzt gibt
+es eine kleine Kachel wie bei der Waschmaschine: Status, Akku, Start/Stopp, zur Station, und unter „Mehr“
+„Finden“ (er piept) und die Saugstärke. Flatwhite nimmt die große Karte nur für Dreame, sonst die kleine.
+Zurück zur großen: `vacuum_card: full`.
+
+**Was man daraus lernen kann:**
+- **Fragen, was ein Gerät kann, statt es anzunehmen.** Home Assistant sagt bei jedem Sauger in einer Zahl
+  (`supported_features`), welche Knöpfe er versteht. Der S50 kann nicht pausieren, also zeigt die Kachel „Stop“.
+- **Daten finden, wo sie liegen.** Den Akku liefert nicht jeder Sauger selbst, sondern manchmal ein eigener
+  Sensor am selben Gerät. Die Kachel schaut an beiden Stellen nach.
+
+### 3.10 Staubsauger-Seite und Raum-Menü (11. Dezember 2026)
+
+**Raum-Menü** (`room-menu.ts`). Unten in der Leiste stehen nur noch Übersicht und die Seiten (Fuel, Packstation,
+Vacuum). Alle Räume stecken hinter einem Knopf **„Rooms“**, der eine Liste aufklappt, wie eine Schublade statt
+eines vollen Regals. Die Zahl am Knopf sagt, wie viele Lichter in allen Räumen brennen; in einem Raum trägt der
+Knopf dessen Namen. Zurück zur alten Leiste: `rooms_menu: false`.
+
+**Staubsauger-Seite** (`vacuum-page.ts`). Jeder Sauger bekommt eine große Karte: links die Karte der Wohnung,
+rechts Start/Stopp, Station und Saugstärke, darunter die Räume zum Antippen und „Diesen Raum saugen“.
+Die Karte und die Räume liefert nur die passende Integration: Dreame von selbst, Roborock über die offizielle
+Roborock-Integration. Über Xiaomi Home bekommt der S50 nur die Knöpfe, an Stelle der Karte steht ein Hinweis.
+
+**Was man daraus lernen kann:**
+- **Selten Gebrauchtes wegräumen, aber nicht wegwerfen.** Die Räume sind noch da, nur einen Tipp weiter.
+- **Bauen, was die Daten hergeben.** Die Seite zeigt Karte und Räume, sobald ein Sauger sie liefert. Bis dahin
+  sagt sie ehrlich, warum sie fehlen, statt leere Felder zu zeigen.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

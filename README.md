@@ -65,6 +65,7 @@ Flatwhite is the opposite trade:
 - **Dishwasher** (Home Connect): progress ring, finish time, programs and options.
 - **Tesla** (Tesla Fleet): battery arc, range, lock, climate, sentry, frunk. While the car sleeps it shows the last known values instead of "unknown".
 - **Robot vacuum** (Dreame / Mova): live map where you **tap rooms to clean just those**, plus suction, water and route.
+  Other vacuums (this fork), e.g. a Roborock through Xiaomi Home, get a compact tile: status, battery, Start / Stop, Dock, and under More: Find and the suction level. `vacuum_card: full` brings back the map card, `vacuum_card: compact` forces the tile.
 - **3D printer** (Bambu Lab): live camera while printing, progress and layers, temperatures and AMS filament colours.
 
 **Electricity**
@@ -273,11 +274,15 @@ Three pages can join the room bar:
 
 - **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.
 - **Packstation**: free S, M, L and XL compartments at DHL Packstations, from the [DHL Packstation Availability](https://github.com/TylonHH/dhl-packstation-availability) integration (add it once per station). Appears on its own once there are stations. DHL's numbers come from an undocumented source and not every station reports them.
+- **Vacuum**: every robot vacuum in a large card, with its map and the rooms to tap for a targeted clean where its integration provides them (Dreame; Roborock through the official integration). Appears on its own once there is a vacuum.
 - **People**: everyone in Home Assistant with a location. Only on request.
+
+The rooms sit behind one **Rooms** button at the end of the bar, which opens a list to jump into any of them; it shows how many lights are on. `rooms_menu: false` puts every room back into the bar.
 
 ```yaml
 one_page: false                       # back to the scrolling overview (default: on)
-pages: [fuel, packstation, people]    # which pages to show, or false for none (default: fuel and packstation, when found)
+pages: [fuel, packstation, vacuum, people]    # which pages to show, or false for none (default: fuel, packstation and vacuum, when found)
+rooms_menu: false                              # every room in the bar instead of the Rooms list (default: the list)
 ```
 
 ## What's on the TV (this fork)

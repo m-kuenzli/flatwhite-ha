@@ -562,3 +562,26 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .media-card.compact.open > .more ha-icon { transform: rotate(180deg); }
 /* Two columns (a tablet): Rooms takes its neighbour's height, so beside one half-height tile it would show two rooms. It stands beside three instead. */
 @container (min-width: 681px) and (max-width: 1060px) { .bento[data-compact] > .rooms-card { grid-row: span 3; } }
+
+/* ---------- Fork: the rooms menu (room-menu.ts) ---------- */
+.rooms-chevron { display: inline-grid; margin-right: -6px; color: var(--muted); transition: transform .2s ease; }
+.rooms-chevron ha-icon { --mdc-icon-size: 18px; }
+.rooms-button.open .rooms-chevron { transform: rotate(180deg); }
+.rooms-menu {
+  position: fixed; z-index: 20; width: min(280px, calc(100vw - 24px)); max-height: min(60vh, 520px); overflow-y: auto; scrollbar-width: none;
+  display: grid; gap: 2px; padding: 6px; border-radius: 24px; color: var(--fg);
+  background: var(--glass-strong); -webkit-backdrop-filter: blur(40px) saturate(160%); backdrop-filter: blur(40px) saturate(160%);
+  box-shadow: inset 0 0 0 1px var(--rim-low), 0 18px 40px -14px var(--drop);
+  transform-origin: bottom center; animation: rooms-in .18s ease-out;
+}
+.rooms-menu[hidden] { display: none; }
+.rooms-item {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
+  min-height: 46px; padding: 0 14px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 15px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.rooms-item.active { background: var(--raised); }
+@media (hover: hover) { .rooms-item:hover:not(.active) { background: var(--well); } }
+.rooms-item:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+@keyframes rooms-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .rooms-menu { animation: none; } .rooms-chevron { transition: none; } }

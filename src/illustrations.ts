@@ -64,7 +64,19 @@ ${plates}<path d="M148 136h30v24h-30z" fill="#5a6670"/><path d="M153 138v-18M160
 <path d="M40 148H180M40 168H180" stroke="#eef2f5" stroke-width="2.800"/><path d="M46 148v20M60 148v20M74 148v20M90 148v20M106 148v20M122 148v20M138 148v20M154 148v20M174 148v20" stroke="#eef2f5" stroke-width="1.600"/><path d="M76 186h68" stroke="#dbe3e9" stroke-width="5" stroke-linecap="round"/>
 <path d="M32 202H188L208 246H12z" fill="url(#o)"/><path d="M12 246h196v5H12z" fill="#6f7880"/><path d="M50 210H170L182 238H38z" fill="none" stroke="#b5bdc4" stroke-width="2"/><rect x="92" y="218" width="36" height="13" rx="4" fill="#c5ccd2" stroke="#9da6ae"/></svg>`;
 
-const ART = { espresso: ESPRESSO, washer: WASHER, dishwasher: DISHWASHER };
+/** A round robot vacuum seen from the front and a little above: white top, laser tower, bumper, two wheels. */
+const VACUUM = `<svg viewBox="0 0 260 200" role="img" aria-label="Robot vacuum"><defs>
+<linearGradient id="rt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6eaee"/><stop offset="1" stop-color="#c3cad1"/></linearGradient>
+<linearGradient id="rs" x1="0" x2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset=".5" stop-color="#5b6168"/><stop offset="1" stop-color="#22262a"/></linearGradient></defs>
+<ellipse cx="130" cy="176" rx="112" ry="13" fill="#000" opacity=".2"/>
+<path d="M22 112v26q0 30 108 30t108-30v-26z" fill="url(#rs)"/>
+<ellipse cx="130" cy="112" rx="108" ry="40" fill="url(#rt)"/>
+<path d="M30 126q100 40 200 0" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+<ellipse cx="130" cy="98" rx="30" ry="12" fill="#3a3f45"/><path d="M100 98v-14q0-10 30-10t30 10v14" fill="#4a5057"/><ellipse cx="130" cy="84" rx="30" ry="11" fill="#6b727a"/><ellipse cx="130" cy="84" rx="18" ry="6" fill="#2a2e33"/>
+<ellipse cx="96" cy="128" rx="7" ry="3" fill="#b7c0c8"/><circle cx="164" cy="128" r="4" fill="#53c38a"/>
+<path d="M44 152q86 26 172 0" fill="none" stroke="#15181b" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+const ART = { espresso: ESPRESSO, washer: WASHER, dishwasher: DISHWASHER, vacuum: VACUUM };
 
 /** The drawing of an appliance, for where a card shows its photo. */
 export function illustration(name: keyof typeof ART) {
