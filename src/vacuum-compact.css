@@ -1,0 +1,12 @@
+/* Compact robot vacuum tile (fork, vacuum-compact.ts): the dishwasher card's look, with Find and the suction levels under "More". */
+.robot { grid-template-rows: auto minmax(96px, 1fr) auto auto auto; }
+.robot .options { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; background: none; padding: 0; }
+.robot .options > .option { background: var(--well); border-radius: 14px; padding: 8px 14px; }
+.robot .options > .option { flex: none; }
+.levels { flex: 1 1 220px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--well); }
+.level { min-width: 0; overflow: hidden; text-overflow: ellipsis; border: 0; border-radius: 10px; padding: 8px 4px; background: none; color: var(--fg); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.level.selected { background: var(--active); color: var(--active-fg); }
+.chip.battery.warn { color: var(--warn); }
+.robot .stage svg { height: clamp(110px, 34cqi, 170px); }
+/* The battery stays in sight on the small tile (compact.css hides the other cards' chips). */
+:host([compact]) .dishwasher.robot.robot .chip.battery.battery { display: inline-block; }

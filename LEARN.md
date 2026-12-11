@@ -362,6 +362,24 @@ Schrift; das Euro-Zeichen steht weiter in der Liste daneben.
 - **„Unbekannt“ ist nicht „null“.** Ein fehlender Wert wird als Strich gezeigt, nie als 0. Sonst glaubt man,
   die Station sei voll, obwohl nur die Antwort fehlt.
 
+
+### 3.9 Kompakte Staubsauger-Kachel (11. Dezember 2026)
+
+**Der Roborock S50** ist über die Integration **Xiaomi Home** in Home Assistant. Die Anmeldung springt fest auf
+`homeassistant.local:8123` zurück; man ersetzt in der Adresszeile nur diesen Teil durch die echte Adresse, der
+Anmeldecode steckt im hinteren Teil.
+
+**Die neue Kachel** (`vacuum-compact.ts`, `vacuum-compact.css`). Die Original-Kachel ist für Dreame-Sauger mit
+Live-Karte und Räumen gebaut. Der S50 hat davon nichts, also zeigte sie leere Felder und keinen Akku. Jetzt gibt
+es eine kleine Kachel wie bei der Waschmaschine: Status, Akku, Start/Stopp, zur Station, und unter „Mehr“
+„Finden“ (er piept) und die Saugstärke. Flatwhite nimmt die große Karte nur für Dreame, sonst die kleine.
+Zurück zur großen: `vacuum_card: full`.
+
+**Was man daraus lernen kann:**
+- **Fragen, was ein Gerät kann, statt es anzunehmen.** Home Assistant sagt bei jedem Sauger in einer Zahl
+  (`supported_features`), welche Knöpfe er versteht. Der S50 kann nicht pausieren, also zeigt die Kachel „Stop“.
+- **Daten finden, wo sie liegen.** Den Akku liefert nicht jeder Sauger selbst, sondern manchmal ein eigener
+  Sensor am selben Gerät. Die Kachel schaut an beiden Stellen nach.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

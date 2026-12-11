@@ -65,6 +65,7 @@ Flatwhite is the opposite trade:
 - **Dishwasher** (Home Connect): progress ring, finish time, programs and options.
 - **Tesla** (Tesla Fleet): battery arc, range, lock, climate, sentry, frunk. While the car sleeps it shows the last known values instead of "unknown".
 - **Robot vacuum** (Dreame / Mova): live map where you **tap rooms to clean just those**, plus suction, water and route.
+  Other vacuums (this fork), e.g. a Roborock through Xiaomi Home, get a compact tile: status, battery, Start / Stop, Dock, and under More: Find and the suction level. `vacuum_card: full` brings back the map card, `vacuum_card: compact` forces the tile.
 - **3D printer** (Bambu Lab): live camera while printing, progress and layers, temperatures and AMS filament colours.
 
 **Electricity**
