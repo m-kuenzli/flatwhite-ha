@@ -419,6 +419,25 @@ ist das egal: Alles sind in HA ganz normale Rollos (`cover.*`).
   Einzelne Rollos gibt es einen Tipp weiter auf der Raumseite. So bleibt die eine iPad-Seite übersichtlich.
 - **Ehrlich mit Unwissen umgehen.** Funkrollos melden nichts zurück. Die Karte zeigt, was HA glaubt (den letzten
   Befehl), und lässt bei ihnen beide Richtungen offen.
+
+### 3.12 Übersicht aufgeräumt (11. Dezember 2026)
+
+- **Wetter als flache Zeile:** jetzt, die nächsten Stunden, drei Tage nebeneinander statt ein hoher Kasten
+  (`weather.css`, `slim`). Zurück: `weather_size: normal`.
+- **Rechte Spalte schmaler:** links 2,6 Teile, rechts 1 Teil statt 2 zu 1 (`fit.css`). Zurück: `narrow_tiles: false`.
+- **Rollo-Kachel:** heißt „Rollos“ und zeigt nur die Wohnung (`covers: {name, floors}` in der Dashboard-Einstellung).
+  Keller und „Alle“ gibt es auf den Raumseiten.
+- **Lichtkacheln kleiner:** Auf der Übersicht ohne Szenen-Knöpfe. Das spart eine Zeile pro Kachel, deshalb passen
+  mehr nebeneinander. Die Szenen bleiben auf der Raumseite. Zurück: `tile_scenes: true`.
+- **Lieblings-Szenen:** Über den Lichtern eine Zeile mit Ein-Tipp-Knöpfen (`favorite_scenes`), z. B. „Kino Lina“.
+  Der Raumname fällt weg, weil er schon im Szenennamen steckt.
+- **Keine doppelten Hinweise:** Die Leiste oben zeigt nur noch, was keine eigene Kachel hat. „Kaffee fertig“ steht
+  schon auf der Kaffee-Kachel, „8 Lichter an“ schon bei *Lights*. Offene Türen bleiben. Zurück: `hint_duplicates: true`.
+
+**Was man daraus lernen kann:**
+- **Jede Info nur an einer Stelle.** Steht etwas doppelt da, liest man beides und gewinnt nichts.
+- **Platz freiräumen, bevor man ihn füllt.** Unten links ist jetzt Luft. Dort könnten später die wichtigen Hinweise
+  und To-dos hin.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

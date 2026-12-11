@@ -272,6 +272,8 @@ On a tablet or computer the overview fills the screen without scrolling: weather
 
 **Shutters** brings roller shutters, blinds and awnings (`cover.*`). On the overview a small tile says how many are open and has up / down for all of them and for each floor (Home Assistant's floors). A room's page shows each of its shutters with up, stop and down, and a slider where the shutter knows its position. Car covers and garage doors stay out; hide a shutter like any card entity, with `exclude:` or Customise. Radio shutters without feedback (e.g. through [everHome](https://github.com/m-kuenzli/everhome-ha)) show the last command.
 
+**Overview tidy-up** (fork): the weather is one low row (now, next hours, three days; `weather_size: normal` brings back the tall card), the right-hand column is narrower (`narrow_tiles: false` for the old width), the room light tiles leave their scenes to the room's page and stay small (`tile_scenes: true` puts them back), and hints at the top that only repeat a card on the page are left out (`hint_duplicates: true` keeps them). `favorite_scenes:` puts chosen scenes above the lights, one tap each. `covers: {name: Rollos, floors: [wohnung]}` names the shutter tile and shows only those floors there; the others stay on their rooms' pages.
+
 Three pages can join the room bar:
 
 - **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.
@@ -285,6 +287,12 @@ The rooms sit behind one **Rooms** button at the end of the bar, which opens a l
 one_page: false                       # back to the scrolling overview (default: on)
 pages: [fuel, packstation, vacuum, people]    # which pages to show, or false for none (default: fuel, packstation and vacuum, when found)
 rooms_menu: false                              # every room in the bar instead of the Rooms list (default: the list)
+covers: {name: Rollos, floors: [wohnung]}      # the shutter tile's title, and only these floors on the overview
+favorite_scenes: [scene.living_room_movie]     # one-tap scenes above the overview's lights
+weather_size: normal                           # the tall weather card instead of one low row
+narrow_tiles: false                            # the right-hand column at its old width
+tile_scenes: true                              # scenes back on the overview's room light tiles
+hint_duplicates: true                          # also the hints that repeat a card on the page
 ```
 
 ## What's on the TV (this fork)
