@@ -270,6 +270,8 @@ On a tablet or computer the overview fills the screen without scrolling: weather
 
 **Heating** shows every thermostat that has an area: the temperature now, and − / + for the target. An area without one shows the temperature sensor chosen for it in Home Assistant.
 
+**Shutters** brings roller shutters, blinds and awnings (`cover.*`). On the overview a small tile says how many are open and has up / down for all of them and for each floor (Home Assistant's floors). A room's page shows each of its shutters with up, stop and down, and a slider where the shutter knows its position. Car covers and garage doors stay out; hide a shutter like any card entity, with `exclude:` or Customise. Radio shutters without feedback (e.g. through [everHome](https://github.com/m-kuenzli/everhome-ha)) show the last command.
+
 Three pages can join the room bar:
 
 - **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.

@@ -50,16 +50,16 @@ describe('overviewOrder', () => {
 
 describe('default overview order', () => {
   test('is the order the overview always had: lights then network, vacuum then printer', () => {
-    expect(CARD_KEYS).toEqual(['weather', 'rooms', 'heating', 'media', 'coffee', 'espresso', 'tv', 'lights', 'network', 'dishwasher', 'washer', 'tesla', 'vacuum', 'printer', 'energy']);
+    expect(CARD_KEYS).toEqual(['weather', 'rooms', 'heating', 'media', 'coffee', 'espresso', 'tv', 'covers', 'lights', 'network', 'dishwasher', 'washer', 'tesla', 'vacuum', 'printer', 'energy']);
   });
   test("matches home.css's `.bento > … { order }` rules, ties broken by the order home.ts appends the cards", () => {
     const css = readFileSync(new URL('../src/home.css', import.meta.url), 'utf8');
     const selector: Record<CardKey, string> = {
       weather: 'flatwhite-weather-card', rooms: '.rooms-card', coffee: 'flatwhite-coffee-card', media: '.media-card', lights: '.lights-section', tv: 'flatwhite-tv-card',
       dishwasher: 'flatwhite-dishwasher-card', tesla: 'flatwhite-tesla-card', vacuum: 'flatwhite-vacuum-card', printer: 'flatwhite-printer-card', network: 'flatwhite-network-card', energy: 'flatwhite-energy-card',
-      espresso: 'flatwhite-espresso-card', washer: 'flatwhite-washer-card', heating: 'flatwhite-heating-card',
+      espresso: 'flatwhite-espresso-card', washer: 'flatwhite-washer-card', heating: 'flatwhite-heating-card', covers: 'flatwhite-covers-card',
     };
-    const appended: CardKey[] = ['weather', 'rooms', 'heating', 'coffee', 'media', 'lights', 'tv', 'dishwasher', 'washer', 'espresso', 'tesla', 'vacuum', 'printer', 'network', 'energy'];
+    const appended: CardKey[] = ['weather', 'rooms', 'heating', 'coffee', 'media', 'lights', 'tv', 'covers', 'dishwasher', 'washer', 'espresso', 'tesla', 'vacuum', 'printer', 'network', 'energy'];
     const rank = (k: CardKey) => {
       const m = css.match(new RegExp(`(?:^|[\\s}])\\.bento > ${selector[k].replace('.', '\\.')} \\{ order: (\\d+)`, 'm'));
       expect(m).not.toBeNull();

@@ -397,6 +397,28 @@ Roborock-Integration. Über Xiaomi Home bekommt der S50 nur die Knöpfe, an Stel
 - **Selten Gebrauchtes wegräumen, aber nicht wegwerfen.** Die Räume sind noch da, nur einen Tipp weiter.
 - **Bauen, was die Daten hergeben.** Die Seite zeigt Karte und Räume, sobald ein Sauger sie liefert. Bis dahin
   sagt sie ehrlich, warum sie fehlen, statt leere Felder zu zeigen.
+
+### 3.11 Rollos und Markise (11. Dezember 2026)
+
+**Woher die Rollos kommen.** Die Funkrollos von 3T Motors spricht nur die everHome CloudBox an. Dafür gibt es jetzt
+eine eigene kleine HA-Erweiterung in einem eigenen Repo ([everhome-ha](https://github.com/m-kuenzli/everhome-ha)):
+der Dolmetscher zwischen HA und der everHome-Cloud. Markise und Wohnzimmer-Rollo hängen an Shellys. Für Flatwhite
+ist das egal: Alles sind in HA ganz normale Rollos (`cover.*`).
+
+**Rollo-Karte** (`covers.ts`, `covers.css`).
+- **Übersicht:** Eine kleine Kachel rechts: „7 offen · 2 zu“ und darunter nebeneinander *Alle*, *Wohnung*, *Keller*
+  mit je ▲ und ▼. Die Etagen kommen aus HA (Raum → Etage). Ein Rollo ohne Raum fährt nur bei „Alle“ mit.
+- **Raumseite:** Jedes Rollo des Raums bekommt eine eigene Zelle mit ▲ ■ ▼. Kennt es seine Position (Shelly), gibt
+  es zusätzlich einen Schieberegler.
+- **Nicht dabei:** Frunk und Ladeklappe des Tesla und Garagentore. Sie sind in HA auch „Rollos“, haben aber eine
+  andere Geräteklasse.
+- **Namen:** „Rollo_Wohnzimmer_Plus2PM“ wird zu „Rollo Wohnzimmer“. Unterstriche und der Shelly-Modellname fallen weg.
+
+**Was man daraus lernen kann:**
+- **Zusammenfassen, wo man selten Einzelnes braucht.** In der Übersicht reichen „alle runter“ und „Keller runter“.
+  Einzelne Rollos gibt es einen Tipp weiter auf der Raumseite. So bleibt die eine iPad-Seite übersichtlich.
+- **Ehrlich mit Unwissen umgehen.** Funkrollos melden nichts zurück. Die Karte zeigt, was HA glaubt (den letzten
+  Befehl), und lässt bei ihnen beide Richtungen offen.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben
