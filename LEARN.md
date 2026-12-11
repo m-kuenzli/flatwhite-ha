@@ -452,6 +452,24 @@ gelb mit Recycling-Zeichen, grün mit Blatt für Bio, blau für Papier, grau fü
 
 **Was man daraus lernen kann:**
 - **Eine Erinnerung ist nur zur richtigen Zeit nützlich.** Der Hinweis erscheint nur, wenn man handeln muss, und sonst nie.
+
+### 3.14 Rollo-Seite, „Coming up“ und das Wetter-Rätsel (11. Dezember 2026)
+
+**Das leere Wetter.** Im echten Dashboard war der Wetter-Kasten leer. Die automatische Suche (`discover.ts`) hatte die
+Homematic-Wetterstation genommen, und die kennt nur das Jetzt, keine Vorhersage. Jetzt wird zuerst ein Wetterdienst
+mit Vorhersage gewählt (Met.no, `weather.home`). Lehre: Eine Testseite mit erfundenen Daten zeigt nur, was man ihr
+gibt. Das echte System hatte zwei Wetter-Quellen, die Testseite nur eine.
+
+**Rollo-Seite** (`covers.ts`, `FlatwhiteCoversPage`). Unten in der Leiste steht jetzt „Rollos“. Die Seite zeigt eine
+Karte pro Etage (Wohnung, Keller) mit ▲▼ für die ganze Etage und jedes Rollo einzeln, am Ende die Rollos ohne Raum.
+Die kleine Kachel in der Übersicht ist dafür weg. Zurück holt man sie mit `covers: {overview: true}`.
+
+**„Coming up“** (`upcoming.ts`). Unter den Lichtern steht eine Leiste mit den nächsten Abfuhrterminen der kommenden
+drei Wochen. „Tomorrow“ und „Today“ sind hervorgehoben. Sie füllt den Platz, der vorher leer war, und kann später
+To-dos und Termine aufnehmen.
+
+**Lichter:** sechs nebeneinander. Lange Namen dürfen zwei Zeilen nehmen statt abgeschnitten zu werden.
+**Rechte Spalte:** 2,3 zu 1, ein Mittelweg. Bei 2,6 zu 1 wurden Namen wie „Dishwasher“ abgeschnitten.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

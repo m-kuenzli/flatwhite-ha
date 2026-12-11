@@ -65,7 +65,8 @@ function run(hass:Hass,exclude:Set<string>):Discovered{
   const find=(domain:string,suffix:string,platforms:string[]=[],ok:(id:string)=>boolean=()=>true)=>{const all=ids.filter(id=>prefixOf(id,domain,suffix)!==undefined&&ok(id));return all.find(id=>platforms.includes(platform(id)||''))||all[0];};
   const out:Discovered={};const placement:Partial<Record<Card,string>>={};const place=(card:Card,id?:string)=>{const a=id&&areaOf(id);if(a)placement[card]=a;};
 
-  out.weather=ids.find(id=>id==='weather.forecast_home')||ids.find(id=>id.startsWith('weather.'));
+  /* fork: a weather entity with a forecast first; a station like Homematic's has none and leaves the card empty */
+  out.weather=ids.find(id=>id==='weather.forecast_home')||ids.find(id=>id.startsWith('weather.')&&(Number(hass.states[id]?.attributes.supported_features)&7)>0)||ids.find(id=>id.startsWith('weather.'));
 
   // Lights: every visible light in an area. Light groups are skipped: their members are already here.
   const lights:Light[]=[];

@@ -16,8 +16,11 @@ import {FlatwhiteRobotCard} from './vacuum-compact';
 import {FlatwhiteVacuumPage} from './vacuum-page';
 import {FlatwhiteHeatingCard} from './heating';
 if(!customElements.get('flatwhite-heating-card'))customElements.define('flatwhite-heating-card',FlatwhiteHeatingCard);
-import {FlatwhiteCoversCard} from './covers';
+import {FlatwhiteCoversCard,FlatwhiteCoversPage} from './covers';
 if(!customElements.get('flatwhite-covers-card'))customElements.define('flatwhite-covers-card',FlatwhiteCoversCard);
+if(!customElements.get('flatwhite-covers-page'))customElements.define('flatwhite-covers-page',FlatwhiteCoversPage);
+import {FlatwhiteUpcomingCard} from './upcoming';
+if(!customElements.get('flatwhite-upcoming-card'))customElements.define('flatwhite-upcoming-card',FlatwhiteUpcomingCard);
 // Fork: the Fuel and People pages.
 if(!customElements.get('flatwhite-fuel-page'))customElements.define('flatwhite-fuel-page',FlatwhiteFuelPage);
 if(!customElements.get('flatwhite-people-page'))customElements.define('flatwhite-people-page',FlatwhitePeoplePage);

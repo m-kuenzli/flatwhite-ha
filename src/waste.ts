@@ -36,10 +36,10 @@ export function wasteHints(events: WasteEvent[], now: Date, evening = 15, mornin
   return [{ key: `waste-${when}`, title: `${when === today ? 'Today' : 'Tomorrow'}: ${bins.join(', ')}`, detail: when === today ? 'Bins out by now' : 'Put the bins out tonight', ...look }];
 }
 
-/** The next days' collections from the calendar. */
-export async function loadWaste(hass: Hass, calendar: string, now = new Date()): Promise<WasteEvent[]> {
+/** The collections in the next `days` days from the calendar. */
+export async function loadWaste(hass: Hass, calendar: string, now = new Date(), days = 3): Promise<WasteEvent[]> {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 3);
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + days);
   const r: any = await (hass as any).callWS({
     type: 'call_service', domain: 'calendar', service: 'get_events', target: { entity_id: calendar },
     service_data: { start_date_time: start.toISOString(), end_date_time: end.toISOString() }, return_response: true,

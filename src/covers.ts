@@ -72,7 +72,8 @@ export function shutterStatus(s: Shutter) {
 }
 
 /** `floors`: on the overview only these floors (HA floor ids), and no All row. `name`: the tile's title. */
-export interface CoversConfig { exclude?: string[]; area?: string; name?: string; floors?: string[]; }
+/** `floor`: one floor's shutters as cells, for the Rollos page ('' for those without a floor). `overview`: show the overview tile. */
+export interface CoversConfig { exclude?: string[]; area?: string; name?: string; floors?: string[]; floor?: string; overview?: boolean; }
 type Config = CoversConfig;
 interface Cell { box: HTMLElement; status: HTMLElement; up: HTMLButtonElement; stop: HTMLButtonElement; down: HTMLButtonElement; range?: HTMLInputElement; }
 interface Row { up: HTMLButtonElement; down: HTMLButtonElement; ids: () => Shutter[]; }
@@ -86,6 +87,7 @@ export class FlatwhiteCoversCard extends HTMLElement {
   private rows: Row[] = [];
   private count = el('span', 'count');
   private body = el('div', 'body');
+  private headSet = el('div', 'set head-set');
 
   static get observedAttributes() { return ['appearance']; }
   attributeChangedCallback() { this.update(); }
@@ -98,6 +100,7 @@ export class FlatwhiteCoversCard extends HTMLElement {
   /** On the overview with `floors`, only the shutters on those floors count. */
   private list() {
     const all = shutters(this.data, this.config.exclude, this.config.area);
+    if (this.config.floor !== undefined) return all.filter((s) => (s.floor || '') === this.config.floor);
     const only = !this.config.area && this.config.floors?.length ? this.config.floors : undefined;
     return only ? all.filter((s) => s.floor && only.includes(s.floor)) : all;
   }
@@ -171,7 +174,12 @@ export class FlatwhiteCoversCard extends HTMLElement {
       const style = el('style');
       style.textContent = css + glass;
       const head = el('header');
-      head.append(icon('mdi:window-shutter'), el('h2', 'title'), this.count);
+      // On a room's page or a floor: up and down for all of them at once, beside the title.
+      this.headSet.append(
+        this.press('All: open', 'mdi:arrow-up', () => void this.run('open_cover', this.list().filter((s) => s.canOpen && s.online))),
+        this.press('All: close', 'mdi:arrow-down', () => void this.run('close_cover', this.list().filter((s) => s.canClose && s.online))),
+      );
+      head.append(icon('mdi:window-shutter'), el('h2', 'title'), this.count, this.headSet);
       this.card.append(head, this.body);
       this.root.append(style, this.card);
     }
@@ -179,7 +187,9 @@ export class FlatwhiteCoversCard extends HTMLElement {
     const dark = this.getAttribute('appearance') === 'dark';
     flip(this.card, 'dark', dark);
     flip(this.card, 'light', !dark);
-    const room = !!this.config.area;
+    const room = !!this.config.area || this.config.floor !== undefined;
+    this.headSet.hidden = !room || this.list().length < 2;
+    for (const b of this.headSet.querySelectorAll('button')) disable(b, !connected(this.data));
     flip(this.card, 'room', room);
     const list = this.list();
     const off = !connected(this.data);
@@ -213,4 +223,36 @@ export class FlatwhiteCoversCard extends HTMLElement {
       setAttr(c.box, 'data-state', s.state);
     }
   }
+}
+
+/** The Rollos page (map-pages.ts): one card per floor, then the shutters without a room. */
+export class FlatwhiteCoversPage extends HTMLElement {
+  private data?: Hass;
+  private cards = new Map<string, FlatwhiteCoversCard>();
+  set hass(value: Hass) { this.data = value; this.update(); }
+  get hass() { return this.data as Hass; }
+  connectedCallback() { this.update(); }
+
+  private update() {
+    if (!this.data) return;
+    if (!this.style.display) Object.assign(this.style, { display: 'grid', gap: '14px', alignContent: 'start', height: '100%', overflowY: 'auto' });
+    const list = shutters(this.data);
+    const groups = shutterFloors(this.data, list).map((f) => ({ id: f.id, name: f.name }));
+    if (list.some((s) => !s.floor)) groups.push({ id: '', name: 'No room' });
+    const key = JSON.stringify(groups);
+    if (this.dataset.key !== key) {
+      this.dataset.key = key;
+      this.cards.clear();
+      this.replaceChildren(...groups.map((g) => {
+        const c = document.createElement('flatwhite-covers-card') as FlatwhiteCoversCard;
+        c.setConfig({ floor: g.id, name: g.name });
+        this.cards.set(g.id, c);
+        return c;
+      }));
+    }
+    const dark = this.getAttribute('appearance') === 'dark';
+    for (const c of this.cards.values()) { c.setAttribute('appearance', dark ? 'dark' : 'light'); c.hass = this.data; }
+  }
+  static get observedAttributes() { return ['appearance']; }
+  attributeChangedCallback() { this.update(); }
 }

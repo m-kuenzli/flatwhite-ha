@@ -122,7 +122,7 @@ flatwhite-coffee-card, .media-card { min-height: 380px; }
 .bento > flatwhite-weather-card { order: 1; grid-column: span 8; }
 .bento > .rooms-card { order: 2; }
 .bento > flatwhite-heating-card { order: 2; grid-column: 1 / -1; } /* fork */
-.bento > flatwhite-covers-card { order: 5; } .bento.room-page > flatwhite-covers-card { grid-column: 1 / -1; } /* fork */
+.bento > flatwhite-covers-card { order: 5; } .bento > flatwhite-upcoming-card { order: 6; } .bento.room-page > flatwhite-covers-card { grid-column: 1 / -1; } /* fork */
 .bento > .media-card { order: 3; } .bento > flatwhite-coffee-card { order: 4; } .bento > flatwhite-tv-card { order: 5; }
 .bento > .lights-section { order: 6; }
 .bento > flatwhite-dishwasher-card { order: 7; } .bento > flatwhite-tesla-card { order: 8; } .bento > flatwhite-vacuum-card { order: 9; }

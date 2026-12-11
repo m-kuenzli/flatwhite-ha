@@ -1,0 +1,19 @@
+/* Fork: what is coming up, for now the bin days (upcoming.ts). The panel is the glass .weather panel. */
+:host { display: block; height: 100%; container-type: inline-size; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+.upcoming.upcoming { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px 18px; border-radius: 26px; color: var(--fg); }
+header { display: flex; align-items: center; gap: 8px; }
+header ha-icon { --mdc-icon-size: 20px; color: var(--muted); }
+h2 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+.list { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(130px, 1fr); gap: 10px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.list::-webkit-scrollbar { display: none; }
+.item { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: 18px; background: var(--well); }
+.badge { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--tint, var(--well-hover)); color: #fff; }
+.badge ha-icon { --mdc-icon-size: 20px; }
+.tone-amber { --tint: #e0a400; } .tone-green { --tint: #3f9b4f; } .tone-blue { --tint: #2f7fe0; } .tone-teal { --tint: #1f9a8a; } .tone-crema { --tint: #7a7f87; }
+.text { display: grid; min-width: 0; }
+.when { font-size: 11.5px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.soon .when { color: var(--active); }
+.light .soon .when { color: #a85a00; }
+.what { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.empty { font-size: 13px; color: var(--muted); }
