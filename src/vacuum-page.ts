@@ -61,7 +61,7 @@ class RobotPanel {
 
   constructor(private entity: string, private host: HTMLElement) {
     this.picture.alt = 'Map';
-    this.empty.append(illustration('vacuum'), el('p', 'note', 'No map from this vacuum yet. Through the Roborock integration it brings its map and rooms.'));
+    this.empty.append(illustration('vacuum'), el('p', 'note', 'Its integration provides no map. Map and rooms appear here when it does (Dreame, Roborock).'));
     this.map.append(this.picture, this.empty);
     this.clean.type = 'button';
     this.clean.addEventListener('click', () => void this.cleanRooms());
