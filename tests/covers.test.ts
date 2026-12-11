@@ -4,6 +4,7 @@ import { GlobalRegistrator } from '@happy-dom/global-registrator';
 GlobalRegistrator.register({ url: 'http://localhost/' });
 afterAll(() => GlobalRegistrator.unregister());
 const { FlatwhiteCoversCard, shutters, shutterFloors, shutterName, shutterStatus } = await import('../src/covers');
+const { mapPages } = await import('../src/map-pages');
 customElements.define('test-covers-card', FlatwhiteCoversCard);
 
 // Invented home: two floors, a radio shutter without position, a relay shutter with one, an awning, a car frunk.
@@ -32,6 +33,9 @@ describe('shutters', () => {
       ['Lost shutter', undefined, undefined, false], ['Rollo Gym', 'gym', 'cellar', true],
     ]);
     expect(shutters(home(), ['cover.awning'], 'kitchen').map((s) => s.entity)).toEqual(['cover.kitchen']);
+  });
+  test('the Shutters page appears once there are shutters', () => {
+    expect(mapPages(home()).map((p) => p.key)).toEqual(['covers']);
   });
   test('names and floors', () => {
     expect(shutterName('Markise Plus2PM')).toBe('Markise');
@@ -67,6 +71,21 @@ describe('shutters', () => {
     expect(root.querySelector('h2')!.textContent).toBe('Rollos');
     expect([...root.querySelectorAll('.row .name')].map((n) => n.textContent)).toEqual(['Flat']);
     expect(root.querySelector('.count')!.textContent).toBe('2 open · 1 closed');
+    card.remove();
+  });
+  test('one floor as cells, with up and down for all of them in the title row', async () => {
+    const card = document.createElement('test-covers-card') as InstanceType<typeof FlatwhiteCoversCard>;
+    card.setConfig({ floor: 'flat', name: 'Flat' });
+    card.hass = home();
+    document.body.append(card);
+    const root = card.shadowRoot!;
+    expect([...root.querySelectorAll('.shutter .name')].map((n) => n.textContent)).toEqual(['Awning', 'Bedroom shutter', 'Kitchen shutter']);
+    calls.length = 0;
+    (root.querySelector('[aria-label="All: close"]') as HTMLButtonElement).click();
+    await Promise.resolve();
+    expect(calls[0]).toEqual(['cover', 'close_cover', { entity_id: ['cover.awning', 'cover.bed', 'cover.kitchen'] }]);
+    card.setConfig({ floor: '' });
+    expect([...root.querySelectorAll('.shutter .name')].map((n) => n.textContent)).toEqual(['Lost shutter']);
     card.remove();
   });
   test("a room's page: a cell per shutter, a slider where it has a position", async () => {

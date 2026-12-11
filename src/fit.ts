@@ -6,7 +6,7 @@
  * Customise and `one_page: false` keep the normal scrolling page. Unfolding a tile lets the page scroll until it's folded.
  */
 const MIN_WIDTH = 860, MIN_HEIGHT = 560, MIN_ZOOM = .6;
-const WIDE = 'flatwhite-weather-card,flatwhite-heating-card,.lights-section,.rooms-card,flatwhite-energy-card,flatwhite-network-card,.glances';
+const WIDE = 'flatwhite-weather-card,flatwhite-heating-card,flatwhite-upcoming-card,.lights-section,.rooms-card,flatwhite-energy-card,flatwhite-network-card,.glances';
 
 /** How many grid rows there are, and how many each left-hand card (by weight) and each right-hand tile takes. */
 export function fitRows(weights: number[], right: number) {
@@ -100,14 +100,14 @@ export class PageFit {
     const order = (c: HTMLElement) => Number(getComputedStyle(c).order) || 0;
     shown.sort((a, b) => order(a) - order(b));
     const left = shown.filter((c) => c.matches(WIDE)), right = shown.filter((c) => !c.matches(WIDE));
-    const plan = fitRows(left.map((c) => c.matches('.lights-section') ? 10 : c.matches('flatwhite-heating-card') ? 3 : c.matches('flatwhite-weather-card[slim]') ? 4 : 7), right.length);
+    const plan = fitRows(left.map((c) => c.matches('.lights-section') ? (c.querySelector('.lights-grid[data-slim]') ? 6 : 10) : c.matches('flatwhite-heating-card,flatwhite-upcoming-card') ? 3 : c.matches('flatwhite-weather-card[slim]') ? 4 : 7), right.length);
     this.bento.style.setProperty('--fit-rows', String(plan.rows));
     let row = 1;
     left.forEach((c, i) => { c.style.gridColumn = right.length ? '1' : '1 / -1'; c.style.gridRow = `${row} / span ${plan.left[i]}`; row += plan.left[i]; });
     right.forEach((c, i) => { c.style.gridColumn = left.length ? '2' : '1 / -1'; c.style.gridRow = `${i * plan.right + 1} / span ${plan.right}`; });
     const grid = this.bento.querySelector<HTMLElement>('.lights-grid');
     // Fork: room tiles without their scenes are low, so they go wider: two rows where they fit.
-    if (grid) grid.style.setProperty('--fit-cols', String(grid.dataset.slim !== undefined ? Math.min(6, Math.max(3, Math.ceil(grid.childElementCount / 2))) : Math.min(5, Math.max(3, Math.ceil(grid.childElementCount / 3)))));
+    if (grid) grid.style.setProperty('--fit-cols', String(grid.dataset.slim !== undefined ? 6 : Math.min(5, Math.max(3, Math.ceil(grid.childElementCount / 3)))));
   }
 
   /** Does any card's content not fit its place? */

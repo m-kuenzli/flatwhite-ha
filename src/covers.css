@@ -32,3 +32,7 @@ h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
 .shutter .step { flex: 1; }
 .position { width: 100%; --h: 26px; }
 @media (prefers-reduced-motion: no-preference) { .step { transition: background .15s ease; } }
+
+/* The title row on a room's page or a floor: up and down for all of them at the end. */
+.head-set { margin-left: 8px; }
+.head-set .step { width: 48px; }

@@ -3,6 +3,7 @@ import glass from './glass.css' with { type: 'text' };
 import { deviceClasses, flip } from './appliances';
 import { FlatwhitePackstationPage, hasPackstations } from './packstation';
 import { FlatwhiteVacuumPage, vacuums } from './vacuum-page';
+import { FlatwhiteCoversPage, shutters } from './covers';
 import { el, icon, loadPrefs, moreInfo, savePrefs, setChildren, type Entity, type Hass } from './types';
 
 /*
@@ -10,16 +11,18 @@ import { el, icon, loadPrefs, moreInfo, savePrefs, setChildren, type Entity, typ
  *  - Fuel: the petrol stations of Home Assistant's Tankerkönig integration, cheapest first;
  *  - People: where the people in Home Assistant are, from whatever tracks them (the companion app, iCloud…);
  *  - Packstation: free compartments at DHL Packstations (packstation.ts; no map, the integration gives no position);
- *  - Vacuum: every robot vacuum, with its map and rooms where it has them (vacuum-page.ts).
+ *  - Vacuum: every robot vacuum, with its map and rooms where it has them (vacuum-page.ts);
+ *  - Shutters: every roller shutter and awning by floor, with up and down for a whole floor (covers.ts).
  * Fuel appears once there are stations; People when the YAML asks for it. The map is Home Assistant's own map card.
  */
-export type PageKey = 'fuel' | 'people' | 'packstation' | 'vacuum';
+export type PageKey = 'fuel' | 'people' | 'packstation' | 'vacuum' | 'covers';
 export interface Page { id: string; key: PageKey; name: string; icon: string; }
 const PAGES: Page[] = [
   { id: 'page:fuel', key: 'fuel', name: 'Fuel', icon: 'mdi:gas-station-outline' },
   { id: 'page:people', key: 'people', name: 'People', icon: 'mdi:map-marker-account-outline' },
   { id: 'page:packstation', key: 'packstation', name: 'Packstation', icon: 'mdi:package-variant-closed' },
   { id: 'page:vacuum', key: 'vacuum', name: 'Vacuum', icon: 'mdi:robot-vacuum' },
+  { id: 'page:covers', key: 'covers', name: 'Shutters', icon: 'mdi:window-shutter' },
 ];
 
 /* ---------- Fuel ---------- */
@@ -113,7 +116,7 @@ export function ago(iso: string | undefined, now = Date.now()) {
 export function mapPages(hass: Hass | undefined, wanted?: false | PageKey[]): Page[] {
   if (!hass || wanted === false) return [];
   if (wanted) return PAGES.filter((p) => wanted.includes(p.key));
-  return PAGES.filter((p) => (p.key === 'fuel' && fuelEntities(hass).prices.length > 0) || (p.key === 'packstation' && hasPackstations(hass)) || (p.key === 'vacuum' && vacuums(hass).length > 0));
+  return PAGES.filter((p) => (p.key === 'fuel' && fuelEntities(hass).prices.length > 0) || (p.key === 'packstation' && hasPackstations(hass)) || (p.key === 'vacuum' && vacuums(hass).length > 0) || (p.key === 'covers' && shutters(hass).length > 0));
 }
 
 /* ---------- The page ---------- */
@@ -258,5 +261,5 @@ export class FlatwhitePeoplePage extends MapPage {
 }
 
 export function pageCard(key: PageKey): HTMLElement & { hass: Hass } {
-  return key === 'fuel' ? new FlatwhiteFuelPage() : key === 'packstation' ? new FlatwhitePackstationPage() : key === 'vacuum' ? new FlatwhiteVacuumPage() : new FlatwhitePeoplePage();
+  return key === 'fuel' ? new FlatwhiteFuelPage() : key === 'packstation' ? new FlatwhitePackstationPage() : key === 'vacuum' ? new FlatwhiteVacuumPage() : key === 'covers' ? new FlatwhiteCoversPage() : new FlatwhitePeoplePage();
 }

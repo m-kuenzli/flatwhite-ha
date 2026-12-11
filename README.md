@@ -274,6 +274,8 @@ On a tablet or computer the overview fills the screen without scrolling: weather
 
 **Overview tidy-up** (fork): the weather is one low row (now, next hours, three days; `weather_size: normal` brings back the tall card), the right-hand column is narrower (`narrow_tiles: false` for the old width), the room light tiles leave their scenes to the room's page and stay small (`tile_scenes: true` puts them back), and hints at the top that only repeat a card on the page are left out (`hint_duplicates: true` keeps them). `favorite_scenes:` puts chosen scenes above the lights, one tap each. `covers: {name: Rollos, floors: [wohnung]}` names the shutter tile and shows only those floors there; the others stay on their rooms' pages.
 
+**Coming up** (fork): with a waste calendar, a strip under the lights shows the next collections (three weeks ahead), "Tomorrow" and "Today" picked out. Hide it in Customise.
+
 **Bin days** (fork): with `waste: {calendar: …}` a hint at the top says "Tomorrow: Gelbe Tonne" from 15 o'clock the day before, and "Today: …" until 10 o'clock (`evening` and `morning` change the hours). Any Home Assistant calendar works: a Local Calendar with the council's .ics imported, or the Waste Collection Schedule integration.
 
 Three pages can join the room bar:
@@ -281,6 +283,7 @@ Three pages can join the room bar:
 - **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.
 - **Packstation**: free S, M, L and XL compartments at DHL Packstations, from the [DHL Packstation Availability](https://github.com/TylonHH/dhl-packstation-availability) integration (add it once per station). Appears on its own once there are stations. DHL's numbers come from an undocumented source and not every station reports them.
 - **Vacuum**: every robot vacuum in a large card, with its map and the rooms to tap for a targeted clean where its integration provides them (Dreame; Roborock through the official integration). Appears on its own once there is a vacuum.
+- **Shutters**: every roller shutter and awning, one card per floor (Home Assistant's floors) with up / down for the whole floor, and the ones without a room at the end. Appears on its own once there are shutters; `covers: {name: Rollos}` renames it. The overview tile is now only shown with `covers: {overview: true}`.
 - **People**: everyone in Home Assistant with a location. Only on request.
 
 The rooms sit behind one **Rooms** button at the end of the bar, which opens a list to jump into any of them; it shows how many lights are on. `rooms_menu: false` puts every room back into the bar.
@@ -289,7 +292,7 @@ The rooms sit behind one **Rooms** button at the end of the bar, which opens a l
 one_page: false                       # back to the scrolling overview (default: on)
 pages: [fuel, packstation, vacuum, people]    # which pages to show, or false for none (default: fuel, packstation and vacuum, when found)
 rooms_menu: false                              # every room in the bar instead of the Rooms list (default: the list)
-covers: {name: Rollos, floors: [wohnung]}      # the shutter tile's title, and only these floors on the overview
+covers: {name: Rollos, overview: true, floors: [wohnung]}  # the Shutters page's name; overview: the small tile too, with only these floors
 favorite_scenes: [scene.living_room_movie]     # one-tap scenes above the overview's lights
 weather_size: normal                           # the tall weather card instead of one low row
 narrow_tiles: false                            # the right-hand column at its old width

@@ -77,6 +77,16 @@ describe('finding appliance entities by translation key', () => {
   });
 });
 
+describe('weather discovery', () => {
+  test('a weather entity with a forecast wins over a station without one', () => {
+    const states: any = {
+      'weather.station': { entity_id: 'weather.station', state: 'rainy', attributes: {} },
+      'weather.met': { entity_id: 'weather.met', state: 'rainy', attributes: { supported_features: 3 } },
+    };
+    expect(discover({ states, entities: {}, devices: {}, areas: {} } as any).weather).toBe('weather.met');
+  });
+});
+
 describe('washer', () => {
   const at = (states: Record<string, string>) => (key: string) => (key in states ? { entity_id: key, state: states[key], attributes: {} } : undefined);
   test('running: progress from total and remaining minutes, and when it finishes', () => {
