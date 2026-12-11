@@ -438,6 +438,20 @@ ist das egal: Alles sind in HA ganz normale Rollos (`cover.*`).
 - **Jede Info nur an einer Stelle.** Steht etwas doppelt da, liest man beides und gewinnt nichts.
 - **Platz freiräumen, bevor man ihn füllt.** Unten links ist jetzt Luft. Dort könnten später die wichtigen Hinweise
   und To-dos hin.
+
+### 3.13 Abfallkalender (11. Dezember 2026)
+
+**In HA:** Die .ics-Datei der Gemeinde wurde in einen **lokalen Kalender „Abfall“** importiert (`calendar.abfall`).
+Das ist ein eingebauter HA-Baustein, man muss nichts installieren. Die Datei ist ein Schnappschuss und reicht nur bis
+Jahresende. Für das neue Jahr exportiert man sie neu und importiert sie wieder. Oder man steigt später auf die
+Erweiterung „Waste Collection Schedule“ um, die den Kalender selbst nachlädt.
+
+**In Flatwhite** (`waste.ts`): Alle 30 Minuten fragt die Karte den Kalender nach den nächsten Tagen. Ab 15 Uhr am Vortag
+steht oben „Tomorrow: Gelbe Tonne“, am Abholtag bis 10 Uhr „Today: …“. Farbe und Symbol richten sich nach dem Namen:
+gelb mit Recycling-Zeichen, grün mit Blatt für Bio, blau für Papier, grau für Restmüll.
+
+**Was man daraus lernen kann:**
+- **Eine Erinnerung ist nur zur richtigen Zeit nützlich.** Der Hinweis erscheint nur, wenn man handeln muss, und sonst nie.
 ---
 
 ## 4. Wie gute Entwickler hier gedacht haben

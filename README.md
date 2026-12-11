@@ -274,6 +274,8 @@ On a tablet or computer the overview fills the screen without scrolling: weather
 
 **Overview tidy-up** (fork): the weather is one low row (now, next hours, three days; `weather_size: normal` brings back the tall card), the right-hand column is narrower (`narrow_tiles: false` for the old width), the room light tiles leave their scenes to the room's page and stay small (`tile_scenes: true` puts them back), and hints at the top that only repeat a card on the page are left out (`hint_duplicates: true` keeps them). `favorite_scenes:` puts chosen scenes above the lights, one tap each. `covers: {name: Rollos, floors: [wohnung]}` names the shutter tile and shows only those floors there; the others stay on their rooms' pages.
 
+**Bin days** (fork): with `waste: {calendar: …}` a hint at the top says "Tomorrow: Gelbe Tonne" from 15 o'clock the day before, and "Today: …" until 10 o'clock (`evening` and `morning` change the hours). Any Home Assistant calendar works: a Local Calendar with the council's .ics imported, or the Waste Collection Schedule integration.
+
 Three pages can join the room bar:
 
 - **Fuel**: Home Assistant's Tankerkönig integration, as a map and prices, cheapest first. Appears on its own once there are stations.
@@ -293,6 +295,7 @@ weather_size: normal                           # the tall weather card instead o
 narrow_tiles: false                            # the right-hand column at its old width
 tile_scenes: true                              # scenes back on the overview's room light tiles
 hint_duplicates: true                          # also the hints that repeat a card on the page
+waste: {calendar: calendar.bins}               # bin day hints from a calendar (evening: 15, morning: 10)
 ```
 
 ## What's on the TV (this fork)
