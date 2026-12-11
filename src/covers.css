@@ -1,0 +1,34 @@
+/* Fork: shutters, blinds and awnings (covers.ts). The panel is the glass .weather panel, as the heating strip's. */
+:host { display: block; height: 100%; container-type: inline-size; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+button:disabled, input:disabled { cursor: default; opacity: .4; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.covers.covers { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 26px; color: var(--fg); }
+header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+header ha-icon { --mdc-icon-size: 22px; color: var(--muted); }
+h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
+.count { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The overview tile: All and each floor side by side, the name above its two buttons. */
+.body { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; min-height: 0; flex: 1; align-content: center; }
+.row { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.row .name { min-width: 0; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .set { justify-content: space-between; }
+.row .step { flex: 1; width: auto; }
+.set { display: flex; align-items: center; border-radius: 999px; background: var(--well); }
+.step { width: 44px; height: 36px; display: grid; place-items: center; border-radius: 999px; }
+.step:active:not(:disabled) { background: var(--well-hover); }
+.step ha-icon { --mdc-icon-size: 19px; }
+
+/* A room's page: one cell per shutter. */
+.room .body { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; justify-content: stretch; }
+.shutter { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 18px; background: var(--well); }
+.shutter .open { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; text-align: left; border-radius: 10px; min-width: 0; }
+.shutter .name { font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.moving .status { color: var(--active); }
+.light .moving .status { color: #a85a00; }
+.shutter .set { justify-content: space-between; background: var(--well); }
+.shutter .step { flex: 1; }
+.position { width: 100%; --h: 26px; }
+@media (prefers-reduced-motion: no-preference) { .step { transition: background .15s ease; } }
