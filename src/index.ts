@@ -13,11 +13,13 @@ import {FlatwhiteEnergyCard} from './energy';
 import {FlatwhiteFuelPage,FlatwhitePeoplePage} from './map-pages';
 import {FlatwhitePackstationPage} from './packstation';
 import {FlatwhiteRobotCard} from './vacuum-compact';
+import {FlatwhiteVacuumPage} from './vacuum-page';
 import {FlatwhiteHeatingCard} from './heating';
 if(!customElements.get('flatwhite-heating-card'))customElements.define('flatwhite-heating-card',FlatwhiteHeatingCard);
 // Fork: the Fuel and People pages.
 if(!customElements.get('flatwhite-fuel-page'))customElements.define('flatwhite-fuel-page',FlatwhiteFuelPage);
 if(!customElements.get('flatwhite-people-page'))customElements.define('flatwhite-people-page',FlatwhitePeoplePage);
+if(!customElements.get('flatwhite-vacuum-page'))customElements.define('flatwhite-vacuum-page',FlatwhiteVacuumPage);
 if(!customElements.get('flatwhite-robot-card'))customElements.define('flatwhite-robot-card',FlatwhiteRobotCard);
 if(!customElements.get('flatwhite-packstation-page'))customElements.define('flatwhite-packstation-page',FlatwhitePackstationPage);
 if(!customElements.get('flatwhite-coffee-card'))customElements.define('flatwhite-coffee-card',FlatwhiteCoffeeCard);

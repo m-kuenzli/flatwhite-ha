@@ -10,3 +10,7 @@
 .robot .stage svg { height: clamp(110px, 34cqi, 170px); }
 /* The battery stays in sight on the small tile (compact.css hides the other cards' chips). */
 :host([compact]) .dishwasher.robot.robot .chip.battery.battery { display: inline-block; }
+/* On the vacuum page (vacuum-page.ts) the map area shows the picture, so the tile leaves its own out and keeps to its content. */
+:host([bare]) { height: auto; }
+:host([bare]) .dishwasher.robot { grid-template-rows: auto; }
+:host([bare]) .robot .stage { display: none; }
